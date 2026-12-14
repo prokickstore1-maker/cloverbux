@@ -33,8 +33,8 @@ export const metadata: Metadata = {
   },
 };
 
-// Layout baca config dari DB — paksa render per-request supaya nomor WA terbaru selalu ikut.
-export const dynamic = "force-dynamic";
+// Layout baca config dari DB — gunakan ISR 5 menit + revalidatePath saat admin simpan settings.
+export const revalidate = 300;
 
 export default async function RootLayout({
   children,

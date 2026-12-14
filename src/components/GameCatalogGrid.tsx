@@ -69,6 +69,7 @@ export function GameCatalogGrid() {
             <Link
               key={game.id}
               href={`/topup/${game.id}`}
+              prefetch={false}
               className={`group relative overflow-hidden rounded-2xl sm:rounded-3xl ${game.containerBg} aspect-[3/4.1] shadow-lg border border-[#243028] transition-all duration-300 hover:-translate-y-2 hover:border-[#00b869] cursor-pointer`}
             >
               {/* Character Artwork */}

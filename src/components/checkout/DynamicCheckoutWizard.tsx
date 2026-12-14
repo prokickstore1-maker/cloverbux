@@ -76,6 +76,17 @@ export function DynamicCheckoutWizard({
   const [createdOrder, setCreatedOrder] = useState<any>(null);
   const [proofToken, setProofToken] = useState("");
 
+  useEffect(() => {
+    if (initialPackageId) return;
+    const pkgFromUrl = new URLSearchParams(window.location.search).get("package")?.trim();
+    if (!pkgFromUrl) return;
+    const matched = availablePackages.find((p) => p.id === pkgFromUrl);
+    if (matched) {
+      setSelectedPackage(matched);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // Auto-validation effect with 700ms debounce
   useEffect(() => {
     if (step !== 2) return;

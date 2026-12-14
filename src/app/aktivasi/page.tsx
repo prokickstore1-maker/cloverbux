@@ -4,7 +4,7 @@ import { AktivasiForm } from "@/components/aktivasi/AktivasiForm";
 import { getConfigValue } from "@/services/config";
 import { DEFAULT_ADMIN_WHATSAPP } from "@/services/defaults";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata = {
   title: "Aktivasi Pesanan - cloverbux",

@@ -9,7 +9,7 @@ import { getConfigValue, RekeningItem } from "@/services/config";
 import { DEFAULT_REKENING, DEFAULT_ADMIN_WHATSAPP, DEFAULT_SERVICE_HOURS, DEFAULT_TESTIMONIALS } from "@/services/defaults";
 import { GameCatalogGrid } from "@/components/GameCatalogGrid";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export default async function HomePage() {
   const [testimonials, adminWhatsapp, bannerUrl, rekeningList, serviceHours, qrImageUrl] =

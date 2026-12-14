@@ -25,6 +25,7 @@ export function Footer() {
               <Link
                 key={l.href}
                 href={l.href}
+                prefetch={false}
                 className="text-zinc-400 transition-colors duration-150 hover:text-[#00b869]"
               >
                 {l.label}

@@ -96,6 +96,7 @@ export function Step5Success({ order, adminWhatsapp = "" }: Step5Props) {
       <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
         <Link
           href={`/cek-order?code=${order.code}`}
+          prefetch={false}
           className={cn(
             buttonVariants({ variant: waHref ? "outline" : "default" }),
             waHref
@@ -107,6 +108,7 @@ export function Step5Success({ order, adminWhatsapp = "" }: Step5Props) {
         </Link>
         <Link
           href="/"
+          prefetch={false}
           className={cn(buttonVariants({ variant: "outline" }), "border-[#243028] bg-[#111613] text-zinc-300 hover:bg-[#161c18] hover:text-white")}
         >
           <Home className="h-4 w-4" /> Kembali ke beranda

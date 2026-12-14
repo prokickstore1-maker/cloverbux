@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Search, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -69,6 +69,40 @@ export function OrderTracker({
   const [order, setOrder] = useState<any>(initialOrder || null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (initialCode || initialOrder) return;
+    const codeFromUrl = new URLSearchParams(window.location.search).get("code")?.trim();
+    if (!codeFromUrl) return;
+
+    const controller = new AbortController();
+    setQuery(codeFromUrl.toUpperCase());
+    setLoading(true);
+    setError("");
+
+    fetch(`/api/order/check?q=${encodeURIComponent(codeFromUrl)}`, { signal: controller.signal })
+      .then(async (res) => {
+        const data = await res.json();
+        if (controller.signal.aborted) return;
+        if (!res.ok || !data.order) {
+          setError(data.error || "Pesanan tidak ditemukan. Periksa kembali kode atau Order ID Anda.");
+          setOrder(null);
+        } else {
+          setOrder(data.order);
+        }
+      })
+      .catch((err) => {
+        if (err?.name === "AbortError") return;
+        setError("Gagal menghubungkan ke server.");
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      });
+
+    return () => controller.abort();
+  }, [initialCode, initialOrder]);
 
   const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();

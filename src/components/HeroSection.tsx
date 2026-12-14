@@ -7,7 +7,7 @@ export function HeroSection({ bannerUrl = "" }: { bannerUrl?: string }) {
     <section className="relative w-full max-w-full overflow-hidden border-b border-[#243028] bg-[#111613]">
       <div className="relative mx-auto max-w-6xl px-4 py-9 sm:py-16">
         {bannerUrl ? (
-          <Link href="#katalog" className="mb-6 sm:mb-8 block overflow-hidden rounded-2xl border border-[#243028] shadow-md">
+          <Link href="#katalog" prefetch={false} className="mb-6 sm:mb-8 block overflow-hidden rounded-2xl border border-[#243028] shadow-md">
             <img src={bannerUrl} alt="Banner promo cloverbux" className="max-h-72 w-full object-cover" />
           </Link>
         ) : null}
@@ -32,6 +32,7 @@ export function HeroSection({ bannerUrl = "" }: { bannerUrl?: string }) {
           <div className="mt-6 sm:mt-8 flex flex-col items-stretch sm:items-center gap-3 sm:flex-row">
             <Link
               href="#katalog"
+              prefetch={false}
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#00b869] px-6 sm:px-8 py-3 sm:py-3.5 text-sm sm:text-base font-extrabold text-[#08100b] hover:bg-[#009e5a] transition-colors cursor-pointer"
             >
               <span>Mulai Top Up</span>
@@ -41,6 +42,7 @@ export function HeroSection({ bannerUrl = "" }: { bannerUrl?: string }) {
             {/* Support Action */}
             <Link
               href="/cek-order"
+              prefetch={false}
               className="inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-xs sm:text-sm font-semibold text-zinc-300 hover:text-white hover:bg-[#161c18] border border-[#243028] sm:border-transparent hover:border-[#243028] transition-colors"
             >
               <Search className="h-4 w-4 text-zinc-400 shrink-0" />

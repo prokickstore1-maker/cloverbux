@@ -2,16 +2,19 @@ import { notFound } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { DynamicCheckoutWizard } from "@/components/checkout/DynamicCheckoutWizard";
-import { getGameConfig, GameConfig } from "@/lib/games";
+import { getGameConfig, GameConfig, GAMES } from "@/lib/games";
 import { getConfigValue, RekeningItem } from "@/services/config";
 import { DEFAULT_ADMIN_WHATSAPP, DEFAULT_REKENING, getDefaultPackagesForGame, UniversalGamePackage } from "@/services/defaults";
 import { Metadata } from "next";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
+
+export function generateStaticParams() {
+  return Object.keys(GAMES).map((game) => ({ game }));
+}
 
 interface PageProps {
   params: Promise<{ game: string }>;
-  searchParams: Promise<{ package?: string }>;
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -25,9 +28,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default async function TopupGamePage({ params, searchParams }: PageProps) {
+export default async function TopupGamePage({ params }: PageProps) {
   const { game } = await params;
-  const { package: initialPackageId } = await searchParams;
 
   const gameConfig = getGameConfig(game);
   if (!gameConfig) {
@@ -84,7 +86,6 @@ export default async function TopupGamePage({ params, searchParams }: PageProps)
             rekeningList={rekeningList}
             qrImageUrl={qrImageUrl}
             adminWhatsapp={adminWhatsapp}
-            initialPackageId={initialPackageId}
           />
         </div>
       </main>

@@ -38,9 +38,11 @@ export async function saveSettingsAction(formData: {
     if (formData.pricingFcmobileJson) await setConfigValue("pricing_fcmobile", String(formData.pricingFcmobileJson));
 
     revalidatePath("/admin/settings");
+    revalidatePath("/", "layout");
     revalidatePath("/");
     revalidatePath("/beli");
     revalidatePath("/cek-order");
+    revalidatePath("/aktivasi");
     revalidatePath("/topup/roblox");
     revalidatePath("/topup/mlbb");
     revalidatePath("/topup/pubg");
