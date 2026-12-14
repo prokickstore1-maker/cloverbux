@@ -5,11 +5,19 @@ import { orders } from "@/db/schema";
 import { generateOrderId, generateOrderCode, generateUniqueCode, randomToken } from "@/services/order";
 import { getConfigValue, PricingItem } from "@/services/config";
 import { DEFAULT_PRICING } from "@/services/defaults";
-import { eq } from "drizzle-orm";
+import { headers } from "next/headers";
+import { and, eq, gte, inArray, or, sql } from "drizzle-orm";
 import { randomUUID } from "crypto";
 
 import { getGameConfig } from "@/lib/games";
 import { getDefaultPackagesForGame, UniversalGamePackage } from "@/services/defaults";
+import {
+  isValidIndonesianWhatsApp,
+  getPhoneVariants,
+  getClientIp,
+  checkIpRateLimit,
+  recordIpRateLimit,
+} from "@/lib/anti-spam";
 
 export async function createOrderAction(formData: {
   game?: string;
@@ -82,6 +90,69 @@ export async function createOrderAction(formData: {
       return { success: false as const, error: "Zone ID / Server MLBB wajib diisi." };
     }
 
+    if (!isValidIndonesianWhatsApp(whatsapp)) {
+      return {
+        success: false as const,
+        error: "Nomor WhatsApp tidak valid. Masukkan nomor aktif Indonesia (contoh: 0812xxxxxxxx).",
+      };
+    }
+
+    const headerStore = await headers();
+    const clientIp = getClientIp(headerStore);
+    const ipLimit = await checkIpRateLimit("order", clientIp, 3, 15 * 60 * 1000);
+    if (!ipLimit.allowed) {
+      return {
+        success: false as const,
+        error: "Terlalu banyak pesanan dari perangkat ini dalam waktu singkat. Coba lagi dalam beberapa menit.",
+      };
+    }
+
+    const nowMs = Date.now();
+    const fifteenMinsAgoIso = new Date(nowMs - 15 * 60 * 1000).toISOString();
+    const thirtyMinsAgoIso = new Date(nowMs - 30 * 60 * 1000).toISOString();
+    const phoneVariants = getPhoneVariants(whatsapp);
+    const accountLower = gameUserId.toLowerCase();
+
+    const accountOrPhoneFilter =
+      phoneVariants.length > 0
+        ? or(
+            inArray(orders.whatsapp, phoneVariants),
+            sql`lower(${orders.gameUserId}) = ${accountLower}`
+          )
+        : sql`lower(${orders.gameUserId}) = ${accountLower}`;
+
+    const recentOrders = await db
+      .select({ id: orders.id })
+      .from(orders)
+      .where(and(accountOrPhoneFilter, gte(orders.createdAt, fifteenMinsAgoIso)))
+      .limit(3);
+
+    if (recentOrders.length >= 2) {
+      return {
+        success: false as const,
+        error: "Anda sudah membuat beberapa pesanan dalam 15 menit terakhir. Selesaikan pesanan sebelumnya atau tunggu sebentar.",
+      };
+    }
+
+    const pendingVerifyOrders = await db
+      .select({ id: orders.id })
+      .from(orders)
+      .where(
+        and(
+          accountOrPhoneFilter,
+          eq(orders.status, "waiting_verify"),
+          gte(orders.createdAt, thirtyMinsAgoIso)
+        )
+      )
+      .limit(2);
+
+    if (pendingVerifyOrders.length >= 2) {
+      return {
+        success: false as const,
+        error: "Anda sudah memiliki pesanan yang sedang menunggu verifikasi admin. Mohon tunggu hingga diproses.",
+      };
+    }
+
     const uniqueCode = generateUniqueCode();
     const totalPrice = price + uniqueCode;
     const prefix = gameConfig?.orderPrefix || "RBX";
@@ -110,6 +181,7 @@ export async function createOrderAction(formData: {
     };
 
     await db.insert(orders).values(newOrder);
+    await recordIpRateLimit("order", clientIp, 15 * 60 * 1000);
 
     // Token tidak boleh ikut ke klien — cukup di session wizard
     const { proofToken: _hidden, ...order } = newOrder;
@@ -139,19 +211,9 @@ export async function submitPaymentProofAction(orderId: string, proofToken: stri
   if (!order.proofToken || order.proofToken !== proofToken) {
     return { success: false, error: "Token bukti salah" };
   }
-  // Boleh unggah ulang selama belum diproses admin: pending, menunggu verifikasi, atau ditolak.
-  if (order.status !== "pending_payment" && order.status !== "waiting_verify" && order.status !== "rejected") {
-    return { success: false, error: "Pesanan tidak menerima bukti pembayaran lagi." };
+  if (order.status === "waiting_verify" && order.paymentProof?.startsWith("telegram:")) {
+    return { success: true };
   }
 
-  await db
-    .update(orders)
-    .set({
-      paymentProof: "telegram",
-      status: "waiting_verify",
-      updatedAt: new Date().toISOString(),
-    })
-    .where(eq(orders.orderId, orderId));
-
-  return { success: true };
+  return { success: false, error: "Silakan unggah bukti transfer yang valid terlebih dahulu." };
 }

@@ -4,9 +4,19 @@ import { supabaseAdmin } from "@/lib/supabase";
 import { requireAdmin } from "@/lib/auth";
 import { db } from "@/db";
 import { orders } from "@/db/schema";
-import { eq } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import { getConfigValue } from "@/services/config";
 import { formatRupiah, escapeTelegramHtml } from "@/lib/utils";
+import {
+  MIN_PROOF_BYTES,
+  MIN_PROOF_DIMENSION,
+  MAX_PROOF_ASPECT_RATIO,
+  getImageDimensions,
+  hashBufferSha256,
+  getClientIp,
+  checkIpRateLimit,
+  recordIpRateLimit,
+} from "@/lib/anti-spam";
 
 const EXT_BY_TYPE: Record<string, string> = {
   "image/jpeg": "jpg",
@@ -106,24 +116,103 @@ export async function POST(req: NextRequest) {
       if (!order || !order.proofToken || order.proofToken !== proofToken) {
         return NextResponse.json({ error: "Token bukti salah" }, { status: 401 });
       }
-      if (!["pending_payment", "waiting_verify", "rejected"].includes(order.status)) {
+      if (order.status === "waiting_verify") {
+        return NextResponse.json(
+          { error: "Bukti transfer untuk pesanan ini sudah terkirim dan sedang diverifikasi." },
+          { status: 409 }
+        );
+      }
+      if (!["pending_payment", "rejected"].includes(order.status)) {
         return NextResponse.json({ error: "Pesanan tidak menerima bukti lagi" }, { status: 403 });
       }
     }
 
     const ext = EXT_BY_TYPE[file.type];
     if (!ext) return NextResponse.json({ error: "Format file tidak valid. Hanya JPG, PNG, dan WEBP." }, { status: 400 });
-    if (file.size > MAX_FILE_SIZE) return NextResponse.json({ error: "Ukuran file maksimal 5MB." }, { status: 400 });
+    if (!wantsAssets && file.size < MIN_PROOF_BYTES) {
+      return NextResponse.json(
+        { error: "Ukuran gambar terlalu kecil. Unggah screenshot bukti transfer asli yang jelas." },
+        { status: 400 }
+      );
+    }
+    if (file.size > MAX_FILE_SIZE) return NextResponse.json({ error: "Ukuran file maksimal 4MB." }, { status: 400 });
 
     const buffer = Buffer.from(await file.arrayBuffer());
     if (!looksLikeImage(buffer, file.type)) return NextResponse.json({ error: "Isi file bukan gambar yang valid." }, { status: 400 });
 
     if (!wantsAssets && order) {
+      const dims = getImageDimensions(buffer, file.type);
+      if (dims) {
+        const aspect = Math.max(dims.width, dims.height) / Math.min(dims.width, dims.height);
+        if (dims.width < MIN_PROOF_DIMENSION || dims.height < MIN_PROOF_DIMENSION || aspect > MAX_PROOF_ASPECT_RATIO) {
+          return NextResponse.json(
+            { error: "Dimensi gambar tidak valid untuk bukti transfer. Unggah screenshot struk transfer asli." },
+            { status: 400 }
+          );
+        }
+      }
+
+      const ip = getClientIp(req.headers);
+      const rl = await checkIpRateLimit("upload", ip, 2, 15 * 60 * 1000);
+      if (!rl.allowed) {
+        return NextResponse.json(
+          { error: "Terlalu banyak percobaan unggah bukti. Silakan coba lagi dalam beberapa menit." },
+          { status: 429 }
+        );
+      }
+
+      const proofRecord = `telegram:${hashBufferSha256(buffer)}`;
+      const duplicate = await db.query.orders.findFirst({
+        where: eq(orders.paymentProof, proofRecord),
+        columns: { id: true },
+      });
+      if (duplicate) {
+        return NextResponse.json(
+          { error: "Gambar bukti transfer ini sudah pernah dikirim sebelumnya. Unggah bukti transfer baru yang asli." },
+          { status: 409 }
+        );
+      }
+
+      const previousStatus = order.status;
+      const previousProof = order.paymentProof;
+      const locked = await db
+        .update(orders)
+        .set({
+          paymentProof: proofRecord,
+          status: "waiting_verify",
+          updatedAt: new Date().toISOString(),
+        })
+        .where(
+          and(
+            eq(orders.orderId, order.orderId),
+            eq(orders.proofToken, String(formData.get("proofToken") ?? "")),
+            inArray(orders.status, ["pending_payment", "rejected"])
+          )
+        )
+        .returning({ id: orders.id });
+
+      if (locked.length === 0) {
+        return NextResponse.json(
+          { error: "Bukti transfer untuk pesanan ini sudah terkirim dan sedang diverifikasi." },
+          { status: 409 }
+        );
+      }
+
       const delivered = await sendProofToTelegram(file, order);
       if (!delivered) {
+        await db
+          .update(orders)
+          .set({
+            paymentProof: previousProof,
+            status: previousStatus,
+            updatedAt: new Date().toISOString(),
+          })
+          .where(eq(orders.orderId, order.orderId));
         return NextResponse.json({ error: "Bukti belum terkirim ke Telegram. Coba lagi." }, { status: 502 });
       }
-      return NextResponse.json({ url: "telegram", success: true });
+
+      await recordIpRateLimit("upload", ip, 15 * 60 * 1000);
+      return NextResponse.json({ url: proofRecord, success: true });
     }
 
     const filename = `asset_${Date.now()}_${randomBytes(8).toString("hex")}.${ext}`;
