@@ -199,7 +199,6 @@ export function OrderTracker({
           : "Langkah 1: Verifikasi Username Roblox Anda sebelum mengecek Order ID."}
       </p>
 
-      {/* STEP 1: Verifikasi Username Roblox */}
       {!verifiedAccount ? (
         <form onSubmit={handleVerifyUsername} className="mt-6 space-y-3">
           <div>
@@ -263,7 +262,6 @@ export function OrderTracker({
             </button>
           </div>
 
-          {/* STEP 2: Input Order ID */}
           <form onSubmit={handleSearch} className="mt-4">
             <label htmlFor="order-code-input" className="block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-1.5">
               Order ID dari Admin WA <span className="text-[#00b869]">*</span>

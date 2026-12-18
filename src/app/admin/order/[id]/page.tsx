@@ -107,7 +107,7 @@ export default async function AdminOrderDetailPage({ params }: Props) {
             <div className="flex flex-1 flex-col items-center justify-center rounded-md border border-border bg-stone-50 p-4">
               {order.paymentProof ? (
                 <p className="py-12 text-center text-xs sm:text-sm text-muted-foreground">
-                  Bukti transfer diterima — lihat screenshot di Telegram admin.
+                  Bukti transfer diterima. Lihat screenshot di Telegram admin.
                 </p>
               ) : (
                 <p className="py-12 text-center text-xs sm:text-sm text-muted-foreground">

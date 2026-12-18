@@ -7,8 +7,6 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
-    // Tanpa next/image pemakaikan host remote — biarkan kosong agar tidak
-    // bisa dipakai untuk fetch sembarang host (SSRF).
     remotePatterns: [],
   },
   async headers() {

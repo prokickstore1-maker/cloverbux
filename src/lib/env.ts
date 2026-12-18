@@ -1,5 +1,5 @@
 /**
- * Ambil nilai env wajib. Gagal cepat kalau deployment lupa mengisi —
+ * Ambil nilai env wajib. Gagal cepat kalau deployment lupa mengisi,
  * jangan diam-diam memakai nilai default yang ada di source code.
  */
 function required(name: string): string {
@@ -14,5 +14,5 @@ function required(name: string): string {
   return v.trim();
 }
 
-/** Secret JWT admin. Selalu dari env — tidak ada fallback hardcoded. */
+/** Secret JWT admin. Selalu dari env - tidak ada fallback hardcoded. */
 export const ADMIN_JWT_SECRET = required("ADMIN_JWT_SECRET");

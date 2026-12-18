@@ -231,11 +231,11 @@ export function SettingsManager({
   };
 
   const gameTabs = [
-    { id: "roblox", name: "Roblox", icon: "🎮", count: pricing.length },
-    { id: "mlbb", name: "Mobile Legends", icon: "⚔️", count: pricingMlbb.length },
-    { id: "pubg", name: "PUBG Mobile", icon: "🪖", count: pricingPubg.length },
-    { id: "freefire", name: "Free Fire", icon: "🔥", count: pricingFreefire.length },
-    { id: "fcmobile", name: "FC Mobile", icon: "⚽", count: pricingFcmobile.length },
+    { id: "roblox", name: "Roblox", count: pricing.length },
+    { id: "mlbb", name: "Mobile Legends", count: pricingMlbb.length },
+    { id: "pubg", name: "PUBG Mobile", count: pricingPubg.length },
+    { id: "freefire", name: "Free Fire", count: pricingFreefire.length },
+    { id: "fcmobile", name: "FC Mobile", count: pricingFcmobile.length },
   ] as const;
 
   const currentUniversalPackages =
@@ -290,7 +290,6 @@ export function SettingsManager({
                     : "bg-muted/50 text-muted-foreground border-border hover:bg-muted hover:text-foreground"
                 )}
               >
-                <span>{tab.icon}</span>
                 <span>{tab.name}</span>
                 <span className={cn(
                   "ml-0.5 rounded-full px-1.5 py-0.2 text-[10px]",

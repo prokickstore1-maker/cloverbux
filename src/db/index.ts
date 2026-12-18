@@ -8,7 +8,7 @@ if (!process.env.DATABASE_URL && process.env.NODE_ENV === "production" && typeof
   console.warn("Peringatan: DATABASE_URL belum di-set di environment.");
 }
 
-// pooler Supabase (?pgbouncer=true) untuk serverless — gunakan singleton di dev mode
+// pooler Supabase (?pgbouncer=true) untuk serverless - gunakan singleton di dev mode
 declare global {
   // eslint-disable-next-line no-var
   var __postgres_client: ReturnType<typeof postgres> | undefined;

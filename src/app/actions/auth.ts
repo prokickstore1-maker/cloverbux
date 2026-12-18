@@ -33,7 +33,7 @@ export async function loginAdminAction(formData: FormData) {
     return { error: "Username dan password wajib di isi." };
   }
 
-  // IP dari header proxy — tidak pernah dari payload klien.
+  // IP dari header proxy - tidak pernah dari payload klien.
   const h = await headers();
   const ip = h.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
   if (tooManyAttempts(`${ip}:${username}`)) {

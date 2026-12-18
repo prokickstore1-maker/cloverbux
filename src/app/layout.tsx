@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   },
 };
 
-// Layout baca config dari DB — gunakan ISR 5 menit + revalidatePath saat admin simpan settings.
+// Layout membaca config dari DB dengan ISR 5 menit dan revalidatePath saat admin menyimpan pengaturan.
 export const revalidate = 300;
 
 export default async function RootLayout({

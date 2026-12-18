@@ -3,10 +3,10 @@ import { db } from "@/db";
 import { aktivasiCodes, orders } from "@/db/schema";
 import { eq } from "drizzle-orm";
 
-// Pola rate-limit yang sama dengan api/order/check — IP-keyed, cukup 1 instance.
+// Pola rate-limit yang sama dengan api/order/check - IP-keyed, cukup 1 instance.
 // Catatan: X-Forwarded-For hanya tepercaya di belakang proxy yang menimpanya
 // (Vercel); di luar itu attacker bisa bypass. Pertahanan utama ada di limiter
-// per-kode di bawah — key-nya kode itu sendiri, bukan header yang bisa dipalsukan.
+// per-kode di bawah - key-nya kode itu sendiri, bukan header yang bisa dipalsukan.
 const WINDOW_MS = 60_000;
 const MAX_REQ = 10;
 const MAX_REQ_PER_CODE = 5;
@@ -14,7 +14,7 @@ const hits = new Map<string, { count: number; reset: number }>();
 
 function rateLimited(key: string, max: number): boolean {
   const now = Date.now();
-  // ponytail: prune kasar tiap 1000 entri — cukup untuk 1 instance, ganti Redis kalau multi-instance.
+  // ponytail: prune kasar tiap 1000 entri - cukup untuk 1 instance, ganti Redis kalau multi-instance.
   if (hits.size > 1000) {
     for (const [k, rec] of hits) if (rec.reset <= now) hits.delete(k);
   }
@@ -60,7 +60,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Nomor aktivasi tidak ditemukan atau salah." }, { status: 404 });
   }
 
-  // Hanya field publik — whatsapp, nama, dan username pembeli tidak ikut.
+  // Hanya field publik - whatsapp, nama, dan username pembeli tidak ikut.
   return NextResponse.json({
     order: {
       orderId: order.orderId,

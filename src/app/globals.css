@@ -132,7 +132,11 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .animate-marquee-left:hover,
-.animate-marquee-right:hover {
+.animate-marquee-left:focus-within,
+.animate-marquee-right:hover,
+.animate-marquee-right:focus-within,
+[data-paused="true"] .animate-marquee-left,
+[data-paused="true"] .animate-marquee-right {
   animation-play-state: paused;
 }
 

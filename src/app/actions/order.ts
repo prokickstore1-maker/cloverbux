@@ -183,7 +183,7 @@ export async function createOrderAction(formData: {
     await db.insert(orders).values(newOrder);
     await recordIpRateLimit("order", clientIp, 15 * 60 * 1000);
 
-    // Token tidak boleh ikut ke klien — cukup di session wizard
+    // Token tidak boleh ikut ke klien - cukup di session wizard
     const { proofToken: _hidden, ...order } = newOrder;
     return { success: true as const, order, proofToken };
   } catch (error) {

@@ -265,7 +265,6 @@ export function DynamicCheckoutWizard({
         </div>
       </div>
 
-      {/* Step 1: Nominal Selection */}
       {step === 1 && (
         <div>
           <div className="flex items-center justify-between gap-2 mb-1">
@@ -338,13 +337,12 @@ export function DynamicCheckoutWizard({
               onClick={() => setStep(2)}
               className="w-full sm:w-auto h-10 px-5 bg-[#00b869] hover:bg-[#009e5a] text-[#08100b] font-bold text-xs sm:text-sm shadow-md shadow-[#00b869]/20 cursor-pointer disabled:opacity-50 disabled:pointer-events-none"
             >
-              Lanjut ke Data Akun →
+              Lanjut ke Data Akun
             </Button>
           </div>
         </div>
       )}
 
-      {/* Step 2: Account & Buyer Data Form */}
       {step === 2 && (
         <form onSubmit={handleCreateOrder}>
           <div className="flex items-center justify-between gap-3 mb-1">
@@ -592,7 +590,6 @@ export function DynamicCheckoutWizard({
         </form>
       )}
 
-      {/* Step 3: Payment Details */}
       {step === 3 && createdOrder && (
         <Step3Payment
           order={createdOrder}
@@ -602,7 +599,6 @@ export function DynamicCheckoutWizard({
         />
       )}
 
-      {/* Step 4: Upload Payment Proof */}
       {step === 4 && createdOrder && (
         <Step4UploadProof
           orderId={createdOrder.orderId}
@@ -615,7 +611,6 @@ export function DynamicCheckoutWizard({
         />
       )}
 
-      {/* Step 5: Success Summary */}
       {step === 5 && createdOrder && (
         <Step5Success order={createdOrder} adminWhatsapp={adminWhatsapp} />
       )}
