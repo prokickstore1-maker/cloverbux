@@ -62,10 +62,7 @@ export function Step3Payment({ order, rekeningList, qrImageUrl, onNext }: Step3P
         </div>
         <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 border-t border-[#243028] pt-3 text-xs text-zinc-400">
           <span>
-            Order ID: <code className="font-mono text-zinc-200">{order.orderId}</code>
-          </span>
-          <span>
-            Kode cek: <code className="font-mono font-bold text-[#00b869]">{order.code}</code>
+            Kode Cek Status: <code className="font-mono font-bold text-[#00b869]">{order.code}</code>
           </span>
         </div>
       </div>

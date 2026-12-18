@@ -20,7 +20,7 @@ const faqs = [
   },
   {
     q: "Bagaimana cara memeriksa status pesanan saya?",
-    a: "Setiap transaksi mendapatkan Order ID dan kode cek unik 8 karakter. Anda bisa memeriksa statusnya kapan saja di halaman Lacak Order.",
+    a: "Setelah pembayaran dan unggah bukti transfer, Anda akan menerima Kode Cek Status 8 karakter. Kirimkan kode tersebut ke Admin WhatsApp untuk mendapatkan Order ID resmi yang dapat dilacak di halaman Lacak Order.",
   },
 ];
 

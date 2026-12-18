@@ -83,7 +83,7 @@ export async function GET(req: NextRequest) {
   }
 
   if (!q) {
-    return NextResponse.json({ error: "Kode cek atau Order ID wajib diisi." }, { status: 400 });
+    return NextResponse.json({ error: "Order ID wajib diisi." }, { status: 400 });
   }
   if (q.length < 3 || q.length > 64) {
     return NextResponse.json({ error: "Format pencarian tidak valid." }, { status: 400 });
@@ -97,7 +97,10 @@ export async function GET(req: NextRequest) {
   const found = findHardcodedOrder(q);
 
   if (!found) {
-    return NextResponse.json({ error: "Pesanan tidak ditemukan" }, { status: 404 });
+    return NextResponse.json(
+      { error: "Order ID tidak ditemukan. Pastikan Anda memasukkan Order ID yang diberikan oleh Admin WhatsApp (bukan Kode Cek 8 karakter)." },
+      { status: 404 }
+    );
   }
 
   const order = {
