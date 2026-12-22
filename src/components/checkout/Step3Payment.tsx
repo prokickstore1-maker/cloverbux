@@ -36,39 +36,39 @@ export function Step3Payment({ order, rekeningList, qrImageUrl, onNext }: Step3P
 
   return (
     <div>
-      <h3 className="text-lg font-semibold text-white">Transfer pembayaran</h3>
-      <p className="mt-1 text-sm text-zinc-400">
-        Transfer tepat sesuai total tagihan agar verifikasi berjalan otomatis & lancar.
+      <h2 className="text-lg font-bold text-white font-heading">Transfer pembayaran</h2>
+      <p className="mt-1 text-sm text-[#9eb0a6]">
+        Transfer tepat sesuai total tagihan agar verifikasi berjalan otomatis &amp; lancar.
       </p>
 
-      <div className="mt-4 rounded-xl border border-[#243028] bg-[#111613] p-4">
+      <div className="mt-4 rounded-2xl border border-[#1e2a23] bg-[#0a0e0c] p-4 sm:p-5">
         <div className="flex items-center justify-between gap-3">
-          <span className="text-sm text-zinc-400">Total tagihan</span>
-          <Badge variant="outline" className="border-[#243028] bg-[#161c18] text-[#00b869] text-xs font-semibold">
-            Termasuk kode unik +{order.uniqueCode}
+          <span className="text-sm text-[#9eb0a6]">Total tagihan</span>
+          <Badge variant="outline" className="border-[#00b869]/35 bg-[#00b869]/10 text-[#00cf76] text-xs font-semibold">
+            Kode unik +{order.uniqueCode}
           </Badge>
         </div>
         <div className="mt-2 flex flex-wrap items-baseline justify-between gap-3">
-          <span className="text-3xl font-extrabold tracking-tight text-white">{formatRupiah(order.totalPrice)}</span>
+          <span className="text-3xl font-extrabold tracking-tight text-white tabular-nums">{formatRupiah(order.totalPrice)}</span>
           <Button
             type="button"
-            variant="ghost"
+            variant="secondary"
             size="sm"
             onClick={() => copy(String(order.totalPrice), "Nominal transfer")}
-            className="text-[#00b869] hover:text-emerald-300 hover:bg-[#161c18]"
+            className="min-h-11 text-[#00cf76] hover:text-white hover:bg-[#1a241f]"
           >
-            <Copy className="h-4 w-4" /> Salin nominal
+            <Copy className="h-4 w-4" aria-hidden="true" /> Salin nominal
           </Button>
         </div>
-        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 border-t border-[#243028] pt-3 text-xs text-zinc-400">
+        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 border-t border-[#1e2a23] pt-3 text-xs text-[#9eb0a6]">
           <span>
-            Kode Cek Status: <code className="font-mono font-bold text-[#00b869]">{order.code}</code>
+            Kode Cek Status: <code className="font-mono font-bold text-[#00cf76]">{order.code}</code>
           </span>
         </div>
       </div>
 
       <div className="mt-6">
-        <h4 className="text-sm font-medium text-zinc-200">Rekening & Metode Pembayaran</h4>
+        <h3 className="text-sm font-semibold text-[#e6eee9]">Rekening &amp; Metode Pembayaran</h3>
         {qrImageUrl && (
           <QrisDisplay
             src={qrImageUrl}
@@ -78,28 +78,28 @@ export function Step3Payment({ order, rekeningList, qrImageUrl, onNext }: Step3P
             className="mt-3"
           />
         )}
-        <ul className="mt-2.5 space-y-2.5">
+        <ul className="mt-3 space-y-2.5">
           {rekeningList.map((rek) => (
             <li
               key={`${rek.bank}-${rek.nomor}`}
-              className="flex items-center justify-between gap-3 rounded-xl border border-[#243028] bg-[#111613] p-3.5 hover:border-[#00b869]/40 transition-colors"
+              className="flex items-center justify-between gap-3 rounded-xl border border-[#1e2a23] bg-[#0a0e0c] p-3.5 hover:border-[#00b869]/50 transition-colors"
             >
               <div className="min-w-0">
                 <span className="text-sm font-bold text-white">{rek.bank}</span>
-                <p className="text-xs text-zinc-400">a.n. {rek.atasNama}</p>
-                <code className="mt-1 block font-mono text-sm font-semibold text-zinc-200">{rek.nomor}</code>
+                <p className="text-xs text-[#9eb0a6]">a.n. {rek.atasNama}</p>
+                <code className="mt-1 block font-mono text-sm font-semibold text-[#e6eee9] tabular-nums">{rek.nomor}</code>
               </div>
               <Button
                 type="button"
                 variant="outline"
                 size="sm"
                 onClick={() => copy(rek.nomor, `Rekening ${rek.bank}`)}
-                className="border-[#243028] bg-[#161c18] text-zinc-200 hover:bg-[#1e2621] hover:text-[#00b869]"
+                className="min-h-11 shrink-0 border-[#1e2a23] bg-[#111714] text-[#e6eee9] hover:bg-[#161e1a] hover:text-[#00cf76]"
               >
                 {copiedBank === rek.bank ? (
-                  <><Check className="h-4 w-4 text-[#00b869]" /> Tersalin</>
+                  <><Check className="h-4 w-4 text-[#00b869]" aria-hidden="true" /> Tersalin</>
                 ) : (
-                  <><Copy className="h-4 w-4" /> Salin</>
+                  <><Copy className="h-4 w-4" aria-hidden="true" /> Salin</>
                 )}
               </Button>
             </li>
@@ -107,7 +107,7 @@ export function Step3Payment({ order, rekeningList, qrImageUrl, onNext }: Step3P
         </ul>
       </div>
 
-      <p className="mt-4 flex items-start gap-2.5 rounded-lg border border-[#243028] bg-[#111613] p-3 text-sm text-zinc-300">
+      <p className="mt-4 flex items-start gap-2.5 rounded-xl border border-[#1e2a23] bg-[#0a0e0c] p-3.5 text-sm text-[#e6eee9]">
         <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#00b869]" aria-hidden="true" />
         Simpan screenshot struk transfer Anda untuk diunggah pada langkah berikutnya.
       </p>
@@ -116,7 +116,7 @@ export function Step3Payment({ order, rekeningList, qrImageUrl, onNext }: Step3P
         <Button
           type="button"
           onClick={onNext}
-          className="bg-[#00b869] hover:bg-[#009e5a] text-[#08100b] font-bold shadow-md shadow-[#00b869]/20"
+          className="h-11 px-6 bg-[#00b869] hover:bg-[#00cf76] text-[#05120b] font-bold"
         >
           Saya sudah transfer
         </Button>

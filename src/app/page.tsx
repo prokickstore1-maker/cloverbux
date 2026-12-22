@@ -1,13 +1,19 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { HeroSection } from "@/components/HeroSection";
-import { TrustSection } from "@/components/TrustSection";
-import { Testimonials, Testimonial } from "@/components/Testimonials";
+import { GameCatalogGrid } from "@/components/GameCatalogGrid";
+import { HowToOrderSection } from "@/components/HowToOrderSection";
 import { PaymentStrip } from "@/components/PaymentStrip";
+import { Testimonials, Testimonial } from "@/components/Testimonials";
+import { TrustSection } from "@/components/TrustSection";
 import { FaqSection } from "@/components/FaqSection";
 import { getConfigValue, RekeningItem } from "@/services/config";
-import { DEFAULT_REKENING, DEFAULT_ADMIN_WHATSAPP, DEFAULT_SERVICE_HOURS, DEFAULT_TESTIMONIALS } from "@/services/defaults";
-import { GameCatalogGrid } from "@/components/GameCatalogGrid";
+import {
+  DEFAULT_REKENING,
+  DEFAULT_ADMIN_WHATSAPP,
+  DEFAULT_SERVICE_HOURS,
+  DEFAULT_TESTIMONIALS,
+} from "@/services/defaults";
 
 export const revalidate = 300;
 
@@ -22,17 +28,19 @@ export default async function HomePage() {
       getConfigValue<string>("qr_image_url", ""),
     ]);
 
-  const activeTestimonials = testimonials && testimonials.length > 0 ? testimonials : DEFAULT_TESTIMONIALS;
+  const activeTestimonials =
+    testimonials && testimonials.length > 0 ? testimonials : DEFAULT_TESTIMONIALS;
 
   return (
     <div className="flex min-h-screen w-full max-w-full min-w-0 flex-col overflow-x-hidden bg-background">
       <Navbar />
-      <main className="flex-1 w-full min-w-0 max-w-full overflow-x-hidden pb-12 sm:pb-0">
-        <HeroSection bannerUrl={bannerUrl} />
+      <main className="flex-1 w-full min-w-0 max-w-full overflow-x-hidden">
+        <HeroSection bannerUrl={bannerUrl} serviceHours={serviceHours} />
         <GameCatalogGrid />
+        <HowToOrderSection />
         <PaymentStrip rekeningList={rekeningList} qrImageUrl={qrImageUrl} />
-        <TrustSection whatsapp={adminWhatsapp} serviceHours={serviceHours} />
         <Testimonials items={activeTestimonials} />
+        <TrustSection whatsapp={adminWhatsapp} serviceHours={serviceHours} />
         <FaqSection />
       </main>
       <Footer />

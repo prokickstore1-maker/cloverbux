@@ -33,30 +33,39 @@ export function AdminLoginForm() {
   return (
     <form onSubmit={handleSubmit} className="mt-6 space-y-4">
       {error && (
-        <p className="flex items-center gap-2 rounded-md border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive" role="alert">
+        <p className="flex items-center gap-2 rounded-xl border border-rose-500/35 bg-rose-500/10 p-3 text-sm text-rose-300" role="alert">
           <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
           {error}
         </p>
       )}
 
       <div>
-        <label htmlFor="username" className="block text-sm font-medium">Username</label>
+        <label htmlFor="username" className="block text-sm font-semibold text-[#e6eee9]">
+          Username
+        </label>
         <div className="relative mt-1.5">
-          <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-          <Input id="username" name="username" type="text" required placeholder="admin" className="pl-9" />
+          <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#859a8e]" aria-hidden="true" />
+          <Input id="username" name="username" type="text" required placeholder="admin" className="pl-10 bg-[#0a0e0c] border-[#1e2a23]" />
         </div>
       </div>
 
       <div>
-        <label htmlFor="password" className="block text-sm font-medium">Password</label>
+        <label htmlFor="password" className="block text-sm font-semibold text-[#e6eee9]">
+          Password
+        </label>
         <div className="relative mt-1.5">
-          <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-          <Input id="password" name="password" type="password" required placeholder="••••••••" className="pl-9" />
+          <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#859a8e]" aria-hidden="true" />
+          <Input id="password" name="password" type="password" required placeholder="••••••••" className="pl-10 bg-[#0a0e0c] border-[#1e2a23]" />
         </div>
       </div>
 
-      <Button type="submit" disabled={loading} className="w-full" size="lg">
-        {loading && <Loader2 className="h-4 w-4 animate-spin" />}
+      <Button
+        type="submit"
+        disabled={loading}
+        className="w-full h-11 bg-[#00b869] hover:bg-[#00cf76] text-[#05120b] font-bold"
+        size="lg"
+      >
+        {loading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
         {loading ? "Memeriksa" : "Masuk ke dashboard"}
       </Button>
     </form>

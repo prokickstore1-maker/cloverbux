@@ -78,8 +78,8 @@ export function CloverLogo({
 
   return (
     <div className={`flex items-center gap-1.5 sm:gap-2.5 ${className}`}>
-      <span className="flex h-7.5 w-7.5 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-lg bg-[#161c18] border border-[#243028] shadow-sm">
-        <CloverIcon className="h-4.5 w-4.5 sm:h-6 sm:w-6 text-[#00b869] drop-shadow-[0_0_8px_rgba(0,184,105,0.4)]" />
+      <span className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl bg-[#111714] border border-[#1e2a23]">
+        <CloverIcon className="h-4.5 w-4.5 sm:h-5.5 sm:w-5.5 text-[#00b869]" />
       </span>
 
       {variant === "full" && (

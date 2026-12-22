@@ -1,27 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  --background: #111613;
-  --foreground: #f3f4f6;
-  --card: #161c18;
-  --card-foreground: #f3f4f6;
-  --popover: #161c18;
-  --popover-foreground: #f3f4f6;
+  --background: #0a0e0c;
+  --foreground: #f4f7f5;
+  --card: #111714;
+  --card-foreground: #f4f7f5;
+  --popover: #111714;
+  --popover-foreground: #f4f7f5;
   --primary: #00b869;
-  --primary-foreground: #08100b;
-  --secondary: #1b231e;
-  --secondary-foreground: #e5e7eb;
-  --muted: #1e2621;
-  --muted-foreground: #9ca3af;
-  --accent: #1e2621;
-  --accent-foreground: #00b869;
-  --destructive: #ef4444;
+  --primary-foreground: #05120b;
+  --secondary: #161e1a;
+  --secondary-foreground: #e6eee9;
+  --muted: #18211c;
+  --muted-foreground: #9eb0a6;
+  --accent: #1a241f;
+  --accent-foreground: #00cf76;
+  --destructive: #e11d48;
   --destructive-foreground: #ffffff;
   --success: #00b869;
-  --border: #243028;
-  --input: #243028;
+  --border: #1e2a23;
+  --input: #1e2a23;
   --ring: #00b869;
-  --radius: 0.625rem;
+  --radius: 0.75rem;
 }
 
 @theme inline {
@@ -51,6 +51,7 @@
   --radius-xl: calc(var(--radius) + 4px);
   --font-heading: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 @layer base {
@@ -60,9 +61,22 @@
     border-color: var(--border);
     box-sizing: border-box;
   }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select,
+  label[for] {
+    cursor: pointer;
+  }
+
+  :disabled {
+    cursor: not-allowed;
+  }
 }
 
 html {
+  scroll-behavior: smooth;
   width: 100%;
   max-width: 100%;
   overflow-x: hidden;

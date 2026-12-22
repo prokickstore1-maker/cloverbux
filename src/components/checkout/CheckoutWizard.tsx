@@ -64,7 +64,7 @@ export function CheckoutWizard({ initialRobux, pricing, rekeningList, qrImageUrl
   };
 
   return (
-    <Card className="mx-auto max-w-2xl p-5 shadow-sm sm:p-8">
+    <Card className="mx-auto max-w-2xl rounded-2xl p-5 sm:p-8 bg-[#111714] border-[#1e2a23]">
       <div className="mb-8">
         <ol className="grid grid-cols-5 gap-1.5 sm:gap-3" aria-label="Progres pemesanan">
           {steps.map((label, index) => {
@@ -72,10 +72,10 @@ export function CheckoutWizard({ initialRobux, pricing, rekeningList, qrImageUrl
             return (
               <li key={label} className="flex flex-col items-center gap-2">
                 <span
-                  className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold transition-colors duration-200 ${
+                  className={`flex h-8 w-8 items-center justify-center rounded-xl font-mono text-xs font-bold transition-colors duration-200 ${
                     state === "done"
-                      ? "bg-primary text-primary-foreground"
-                      : "border-2 border-border bg-background text-muted-foreground"
+                      ? "bg-[#00b869] text-[#05120b]"
+                      : "border border-[#1e2a23] bg-[#0a0e0c] text-[#859a8e]"
                   }`}
                 >
                   {index + 1}
@@ -92,19 +92,19 @@ export function CheckoutWizard({ initialRobux, pricing, rekeningList, qrImageUrl
           })}
         </ol>
         <div
-          className="mt-3 h-1.5 overflow-hidden rounded-full bg-secondary"
+          className="mt-3 h-1.5 overflow-hidden rounded-full bg-[#0a0e0c] border border-[#1e2a23]"
           role="progressbar"
           aria-valuemin={1}
           aria-valuemax={5}
           aria-valuenow={step}
           aria-label={`Langkah ${step} dari 5`}
         >
-          <div className="h-full rounded-full bg-primary transition-[width] duration-200" style={{ width: `${(step / 5) * 100}%` }} />
+          <div className="h-full rounded-full bg-[#00b869] transition-[width] duration-200" style={{ width: `${(step / 5) * 100}%` }} />
         </div>
       </div>
 
       {error && (
-        <p className="mb-5 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive" role="alert">
+        <p className="mb-5 rounded-xl border border-rose-500/35 bg-rose-500/10 px-3.5 py-2.5 text-sm text-rose-300" role="alert">
           {error}
         </p>
       )}

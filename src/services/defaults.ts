@@ -45,7 +45,7 @@ export const DEFAULT_TESTIMONIALS: DefaultTestimonialItem[] = [
   },
   {
     name: "Wahyu Pratama",
-    game: "Mobile Legends (1.200 💎)",
+    game: "Mobile Legends (1.200 Diamonds)",
     time: "5 menit lalu",
     quote: "Awalnya sempat ragu karena harganya murah, ternyata beneran resmi & aman tanpa minta password. Mantap!",
   },
@@ -58,7 +58,7 @@ export const DEFAULT_TESTIMONIALS: DefaultTestimonialItem[] = [
   },
   {
     name: "Doni Saputra",
-    game: "Free Fire (720 💎)",
+    game: "Free Fire (720 Diamonds)",
     time: "14 menit lalu",
     quote: "Udah 4x order di cloverbux buat adik, selalu lancar. QRIS langsung kebaca, status order bisa dilacak real-time.",
   },
@@ -96,7 +96,7 @@ export const DEFAULT_TESTIMONIALS: DefaultTestimonialItem[] = [
   },
   {
     name: "Dinda Maharani",
-    game: "Mobile Legends (500 💎)",
+    game: "Mobile Legends (500 Diamonds)",
     time: "49 menit lalu",
     quote: "Langganan tiap awal season buat borong skin starlight. Aman dan amanah.",
   },
@@ -115,13 +115,13 @@ export const DEFAULT_TESTIMONIALS: DefaultTestimonialItem[] = [
   },
   {
     name: "Surya Wijaya",
-    game: "Free Fire (1.450 💎)",
+    game: "Free Fire (1.450 Diamonds)",
     time: "1 jam lalu",
     quote: "Buat para player FF ga usah ragu, diamond langsung masuk via ID Player.",
   },
   {
     name: "zack_mlbb",
-    game: "Mobile Legends (750 💎)",
+    game: "Mobile Legends (750 Diamonds)",
     time: "2 jam lalu",
     quote: "Server dan ID langsung tervalidasi otomatis. Gak pake drama salah kirim.",
   },
@@ -147,13 +147,13 @@ export const DEFAULT_TESTIMONIALS: DefaultTestimonialItem[] = [
   },
   {
     name: "Aldi",
-    game: "Free Fire (355 💎)",
+    game: "Free Fire (355 Diamonds)",
     time: "3 jam lalu",
     quote: "Harga bersahabat di kantong pelajar, proses gak pake lama. Bintang lima!",
   },
   {
     name: "Rizky Febrian",
-    game: "Mobile Legends (1.000 💎)",
+    game: "Mobile Legends (1.000 Diamonds)",
     time: "3 jam lalu",
     quote: "Beli diamond pas event skin, auto dapet skin impian. Mantul cloverbux.",
   },
@@ -185,7 +185,7 @@ export const DEFAULT_TESTIMONIALS: DefaultTestimonialItem[] = [
   },
   {
     name: "Farhan Ramadhan",
-    game: "Mobile Legends (250 💎)",
+    game: "Mobile Legends (250 Diamonds)",
     time: "6 jam lalu",
     quote: "Pelayanan mantap, top up diamond aman tanpa takut akun kenapa-napa.",
   },
@@ -198,7 +198,7 @@ export const DEFAULT_TESTIMONIALS: DefaultTestimonialItem[] = [
   },
   {
     name: "hyper_carry",
-    game: "Mobile Legends (1.800 💎)",
+    game: "Mobile Legends (1.800 Diamonds)",
     time: "7 jam lalu",
     quote: "Gak pernah nyesel beli disini. Selalu jadi pilihan utama buat diamond ML.",
   },
@@ -230,13 +230,13 @@ export const DEFAULT_TESTIMONIALS: DefaultTestimonialItem[] = [
   },
   {
     name: "galang_pro",
-    game: "Free Fire (720 💎)",
+    game: "Free Fire (720 Diamonds)",
     time: "9 jam lalu",
     quote: "Top up diamond FF termurah yang pernah gw coba, auto bookmark webnya.",
   },
   {
     name: "Faisal",
-    game: "Mobile Legends (1.000 💎)",
+    game: "Mobile Legends (1.000 Diamonds)",
     time: "10 jam lalu",
     quote: "1000 Diamond beres gak nyampe 3 menit. Goks abis cloverbux!",
   },
@@ -262,7 +262,7 @@ export const DEFAULT_TESTIMONIALS: DefaultTestimonialItem[] = [
   },
   {
     name: "Ilham Maulana",
-    game: "Mobile Legends (350 💎)",
+    game: "Mobile Legends (350 Diamonds)",
     time: "12 jam lalu",
     quote: "Fast order, fast delivery. Sukses terus bisnisnya min.",
   },
@@ -275,7 +275,7 @@ export const DEFAULT_TESTIMONIALS: DefaultTestimonialItem[] = [
   },
   {
     name: "Tegar",
-    game: "Free Fire (210 💎)",
+    game: "Free Fire (210 Diamonds)",
     time: "14 jam lalu",
     quote: "Ga pake login akun, cukup masukin player ID, diamond mendarat mulus.",
   },
@@ -294,7 +294,7 @@ export const DEFAULT_TESTIMONIALS: DefaultTestimonialItem[] = [
   },
   {
     name: "bang_jago88",
-    game: "Mobile Legends (500 💎)",
+    game: "Mobile Legends (500 Diamonds)",
     time: "17 jam lalu",
     quote: "Beli diamond buat gift skin ke temen mabar, langsung kekirim lancar jaya.",
   },
@@ -307,7 +307,7 @@ export const DEFAULT_TESTIMONIALS: DefaultTestimonialItem[] = [
   },
   {
     name: "indra_07",
-    game: "Free Fire (500 💎)",
+    game: "Free Fire (500 Diamonds)",
     time: "19 jam lalu",
     quote: "Cuma 1 menitan langsung ada notif diamond masuk in-game. Keren!",
   },
@@ -339,13 +339,13 @@ export const DEFAULT_TESTIMONIALS: DefaultTestimonialItem[] = [
   },
   {
     name: "Maya",
-    game: "Mobile Legends (250 💎)",
+    game: "Mobile Legends (250 Diamonds)",
     time: "1 hari lalu",
     quote: "Beli diamond disini gampang banget buat cewek yang ga mau ribet. QRIS langsung beres.",
   },
   {
     name: "Sandi Kurniawan",
-    game: "Free Fire (1.000 💎)",
+    game: "Free Fire (1.000 Diamonds)",
     time: "1 hari lalu",
     quote: "Sangat puas dengan layanannya. Diamond langsung masuk dan harganya terjangkau.",
   },

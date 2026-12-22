@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import Link from "next/link";
+import { ChevronDown, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { CloverIcon } from "@/components/ui/CloverLogo";
 
 const faqs = [
   {
@@ -16,7 +16,7 @@ const faqs = [
   },
   {
     q: "Apakah akun game saya aman? Butuh password?",
-    a: "100% aman! Kami TIDAK PERNAH meminta password akun Anda. Kami hanya memerlukan username Roblox atau User ID game Anda saja.",
+    a: "100% aman. Kami tidak pernah meminta password akun Anda. Kami hanya memerlukan username Roblox atau User ID game Anda saja.",
   },
   {
     q: "Bagaimana cara memeriksa status pesanan saya?",
@@ -28,43 +28,69 @@ export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="w-full max-w-full min-w-0 overflow-hidden border-t border-[#243028] bg-[#111613] py-14 sm:py-16 scroll-mt-16">
-      <div className="mx-auto max-w-3xl px-4">
-        <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#00b869] mb-1">
-          <CloverIcon className="h-3.5 w-3.5" />
-          <span>Bantuan & FAQ</span>
-        </div>
-        <h2 className="text-2xl font-bold tracking-tight sm:text-3xl text-white font-heading">
-          Pertanyaan Umum
-        </h2>
-        <div className="mt-6 divide-y divide-[#243028] border-y border-[#243028]">
-          {faqs.map((faq, idx) => {
-            const isOpen = openIndex === idx;
-            return (
-              <div key={faq.q}>
-                <button
-                  type="button"
-                  onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  aria-expanded={isOpen}
-                  className="flex w-full cursor-pointer items-center justify-between gap-4 py-4 text-left text-sm font-semibold text-white transition-colors duration-150 hover:text-[#00b869]"
+    <section
+      id="faq"
+      className="w-full max-w-full min-w-0 overflow-hidden bg-[#0a0e0c] py-12 sm:py-16 scroll-mt-16"
+      aria-label="Pertanyaan umum"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-4 space-y-4">
+            <div>
+              <h2 className="text-xl sm:text-3xl font-extrabold tracking-tight text-white font-heading">
+                Pertanyaan Umum
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-[#9eb0a6]">
+                Informasi singkat mengenai proses pengiriman, keamanan akun, dan pelacakan order di cloverbux.
+              </p>
+            </div>
+            <Link
+              href="/cek-order"
+              prefetch={false}
+              className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[#1e2a23] bg-[#111714] px-4 text-sm font-semibold text-[#e6eee9] hover:border-[#00b869]/50 hover:text-white transition-colors"
+            >
+              <Search className="h-4 w-4 text-[#00b869]" aria-hidden="true" />
+              <span>Buka Lacak Order</span>
+            </Link>
+          </div>
+
+          <div className="lg:col-span-8 space-y-3">
+            {faqs.map((faq, idx) => {
+              const isOpen = openIndex === idx;
+              return (
+                <div
+                  key={faq.q}
+                  className={cn(
+                    "rounded-2xl border bg-[#111714] transition-colors",
+                    isOpen ? "border-[#00b869]/40" : "border-[#1e2a23]"
+                  )}
                 >
-                  {faq.q}
-                  <ChevronDown
-                    aria-hidden="true"
-                    className={cn(
-                      "h-4 w-4 shrink-0 text-zinc-400 transition-transform duration-200",
-                      isOpen && "rotate-180 text-[#00b869]",
-                    )}
-                  />
-                </button>
-                <div className="accordion" data-open={isOpen}>
-                  <div>
-                    <p className="pb-4 pr-8 text-sm leading-6 text-zinc-400">{faq.a}</p>
+                  <button
+                    type="button"
+                    onClick={() => setOpenIndex(isOpen ? null : idx)}
+                    aria-expanded={isOpen}
+                    className="flex w-full min-h-13 items-center justify-between gap-4 px-5 py-4 text-left text-sm sm:text-base font-semibold text-white hover:text-[#00cf76] transition-colors"
+                  >
+                    <span>{faq.q}</span>
+                    <ChevronDown
+                      aria-hidden="true"
+                      className={cn(
+                        "h-4 w-4 shrink-0 text-[#9eb0a6] transition-transform duration-200",
+                        isOpen && "rotate-180 text-[#00b869]"
+                      )}
+                    />
+                  </button>
+                  <div className="accordion" data-open={isOpen}>
+                    <div>
+                      <p className="px-5 pb-5 text-sm leading-relaxed text-[#9eb0a6]">
+                        {faq.a}
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

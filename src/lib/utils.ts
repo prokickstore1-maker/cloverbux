@@ -5,6 +5,11 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+export function normalizeWhatsAppNumber(raw?: string | null): string {
+  if (!raw) return "";
+  return raw.replace(/[^\d]/g, "").replace(/^0/, "62");
+}
+
 /** Escape karakter HTML khusus untuk caption Telegram (parse_mode=HTML). */
 export function escapeTelegramHtml(value: string): string {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

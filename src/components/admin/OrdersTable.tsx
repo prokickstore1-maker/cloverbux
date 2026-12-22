@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { formatRupiah, formatDate } from "@/lib/utils";
 import { Eye, Search, User, Gamepad2, Coins, ArrowRight } from "lucide-react";
@@ -23,13 +23,13 @@ export const statusLabels: Record<string, string> = {
 };
 
 export const statusBadge: Record<string, string> = {
-  pending_payment: "border-amber-300 bg-amber-50 text-amber-900",
-  waiting_verify: "border-blue-300 bg-blue-50 text-blue-900",
-  approved: "border-green-300 bg-green-50 text-green-900",
-  processing: "border-blue-300 bg-blue-50 text-blue-900",
-  completed: "border-green-300 bg-green-50 text-green-900",
-  rejected: "border-destructive/30 bg-destructive/10 text-destructive",
-  expired: "border-border bg-secondary text-muted-foreground",
+  pending_payment: "border-amber-500/35 bg-amber-500/10 text-amber-300",
+  waiting_verify: "border-sky-500/35 bg-sky-500/10 text-sky-300",
+  approved: "border-emerald-500/35 bg-emerald-500/10 text-emerald-300",
+  processing: "border-cyan-500/35 bg-cyan-500/10 text-cyan-300",
+  completed: "border-[#00b869]/45 bg-[#00b869]/15 text-[#34d399]",
+  rejected: "border-rose-500/35 bg-rose-500/10 text-rose-300",
+  expired: "border-[#1e2a23] bg-[#161e1a] text-[#9eb0a6]",
 };
 
 const filters = ["all", "waiting_verify", "approved", "processing", "completed", "rejected"];
@@ -46,6 +46,14 @@ const filterLabels: Record<string, string> = {
 export function OrdersTable({ orders }: OrdersTableProps) {
   const [filter, setFilter] = useState("all");
   const [search, setSearch] = useState("");
+
+  const counts = useMemo(() => {
+    const map: Record<string, number> = { all: orders.length };
+    for (const o of orders) {
+      map[o.status] = (map[o.status] || 0) + 1;
+    }
+    return map;
+  }, [orders]);
 
   const filteredOrders = orders.filter((o) => {
     const matchesFilter = filter === "all" || o.status === filter;
@@ -65,126 +73,137 @@ export function OrdersTable({ orders }: OrdersTableProps) {
   return (
     <div className="space-y-4">
       {/* Search and Filters */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="relative w-full sm:max-w-xs md:max-w-sm">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div className="relative w-full lg:max-w-sm">
+          <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#859a8e]" aria-hidden="true" />
           <Input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Cari Order ID, nama, username..."
+            placeholder="Cari Order ID, kode, nama, ID..."
             aria-label="Cari pesanan"
-            className="pl-9 text-sm"
+            className="pl-10 text-sm bg-[#111714] border-[#1e2a23]"
           />
         </div>
 
         <div
-          className="flex items-center gap-1.5 overflow-x-auto pb-1.5 sm:pb-0 -mx-1 px-1 scrollbar-none"
+          className="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 -mx-1 px-1"
           role="tablist"
           aria-label="Filter status pesanan"
         >
-          {filters.map((st) => (
-            <button
-              key={st}
-              type="button"
-              role="tab"
-              aria-selected={filter === st}
-              onClick={() => setFilter(st)}
-              className={cn(
-                "min-h-9 shrink-0 whitespace-nowrap rounded-md border px-3 text-xs sm:text-sm transition-colors duration-150 cursor-pointer",
-                filter === st
-                  ? "border-foreground bg-secondary font-medium text-foreground"
-                  : "border-border bg-card text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {filterLabels[st]}
-            </button>
-          ))}
+          {filters.map((st) => {
+            const isActive = filter === st;
+            const count = counts[st] || 0;
+            return (
+              <button
+                key={st}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setFilter(st)}
+                className={cn(
+                  "inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border px-3.5 text-xs sm:text-sm font-semibold transition-colors",
+                  isActive
+                    ? "border-[#00b869]/50 bg-[#00b869]/12 text-[#00cf76]"
+                    : "border-[#1e2a23] bg-[#111714] text-[#9eb0a6] hover:text-white hover:bg-[#161e1a]"
+                )}
+              >
+                <span>{filterLabels[st]}</span>
+                <span
+                  className={cn(
+                    "rounded-md px-1.5 py-0.5 font-mono text-[10px] font-bold tabular-nums",
+                    isActive
+                      ? "bg-[#00b869]/20 text-[#00cf76]"
+                      : "bg-[#0a0e0c] text-[#9eb0a6]"
+                  )}
+                >
+                  {count}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
       {/* Mobile Card View (< md) */}
       <div className="space-y-3 md:hidden">
         {filteredOrders.length === 0 ? (
-          <div className="rounded-lg border border-border bg-card p-6 text-center text-sm text-muted-foreground shadow-xs">
-            Tidak ada pesanan yang sesuai filter.
+          <div className="rounded-2xl border border-[#1e2a23] bg-[#111714] p-6 text-center text-sm text-[#9eb0a6]">
+            Tidak ada pesanan yang sesuai filter atau kata kunci pencarian.
           </div>
         ) : (
           filteredOrders.map((o) => (
-            <div key={o.id} className="rounded-lg border border-border bg-card p-3.5 shadow-xs space-y-3">
-              {/* Header: Order ID & Status */}
+            <div key={o.id} className="rounded-2xl border border-[#1e2a23] bg-[#111714] p-4 space-y-3">
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <div className="font-mono text-sm font-semibold tracking-tight text-foreground truncate">
+                  <div className="font-mono text-sm font-bold tracking-tight text-white truncate">
                     {o.orderId}
                   </div>
-                  <div className="font-mono text-xs text-muted-foreground">
-                    Kode cek: <span className="font-medium text-foreground">{o.code}</span>
+                  <div className="font-mono text-xs text-[#9eb0a6]">
+                    Kode cek: <span className="font-semibold text-[#e6eee9]">{o.code}</span>
                   </div>
                 </div>
                 <span
                   className={cn(
-                    "inline-block shrink-0 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-medium",
-                    statusBadge[o.status] || "border-border bg-secondary text-muted-foreground",
+                    "inline-block shrink-0 whitespace-nowrap rounded-lg border px-2.5 py-0.5 text-xs font-semibold",
+                    statusBadge[o.status] || "border-[#1e2a23] bg-[#161e1a] text-[#9eb0a6]"
                   )}
                 >
                   {statusLabels[o.status] || o.status}
                 </span>
               </div>
 
-              {/* Order Info Grid */}
-              <div className="grid grid-cols-2 gap-2.5 rounded-lg bg-secondary/40 p-2.5 text-xs border border-border/80">
+              <div className="grid grid-cols-2 gap-2.5 rounded-xl bg-[#0a0e0c] p-3 text-xs border border-[#1e2a23]">
                 <div className="space-y-0.5 min-w-0">
-                  <span className="text-[11px] text-muted-foreground flex items-center gap-1">
-                    <User className="h-3 w-3" /> Pelanggan
+                  <span className="text-[11px] text-[#9eb0a6] flex items-center gap-1">
+                    <User className="h-3 w-3" aria-hidden="true" /> Pelanggan
                   </span>
-                  <div className="font-medium text-foreground truncate">{o.name}</div>
-                  <div className="text-[11px] text-muted-foreground truncate">{o.whatsapp}</div>
+                  <div className="font-semibold text-white truncate">{o.name}</div>
+                  <div className="text-[11px] text-[#9eb0a6] font-mono truncate">{o.whatsapp}</div>
                 </div>
 
                 <div className="space-y-0.5 min-w-0">
-                  <span className="text-[11px] text-muted-foreground flex items-center gap-1">
-                    <Gamepad2 className="h-3 w-3" /> Akun / ID
+                  <span className="text-[11px] text-[#9eb0a6] flex items-center gap-1">
+                    <Gamepad2 className="h-3 w-3" aria-hidden="true" /> Akun / ID
                   </span>
-                  <div className="font-medium text-foreground truncate">
+                  <div className="font-semibold text-white truncate">
                     {o.gameUserId || o.robloxUsername || "-"}
                     {o.gameZoneId ? ` (${o.gameZoneId})` : ""}
                   </div>
-                  <div className="text-[10px] uppercase font-semibold text-muted-foreground">
+                  <div className="text-[10px] uppercase font-bold text-[#00cf76]">
                     {o.game || "roblox"}
                   </div>
                 </div>
 
-                <div className="space-y-0.5 border-t border-border/40 pt-2 min-w-0">
-                  <span className="text-[11px] text-muted-foreground flex items-center gap-1">
-                    <Coins className="h-3 w-3" /> Item / Paket
+                <div className="space-y-0.5 border-t border-[#1e2a23] pt-2 min-w-0">
+                  <span className="text-[11px] text-[#9eb0a6] flex items-center gap-1">
+                    <Coins className="h-3 w-3" aria-hidden="true" /> Item / Paket
                   </span>
-                  <div className="font-bold text-foreground truncate">
+                  <div className="font-bold text-white truncate">
                     {o.itemName || `${(o.robuxAmount ?? 0).toLocaleString("id-ID")} R$`}
                   </div>
                 </div>
 
-                <div className="space-y-0.5 border-t border-border/40 pt-2 min-w-0">
-                  <span className="text-[11px] text-muted-foreground">Total Bayar</span>
-                  <div className="font-bold text-primary">
+                <div className="space-y-0.5 border-t border-[#1e2a23] pt-2 min-w-0">
+                  <span className="text-[11px] text-[#9eb0a6]">Total Bayar</span>
+                  <div className="font-bold text-[#00cf76] tabular-nums">
                     {formatRupiah(o.totalPrice)}
                   </div>
                 </div>
               </div>
 
-              {/* Footer: Date & Action Link */}
               <div className="flex items-center justify-between gap-2 pt-0.5">
-                <span className="text-xs text-muted-foreground">{formatDate(o.createdAt)}</span>
+                <span className="text-xs text-[#9eb0a6]">{formatDate(o.createdAt)}</span>
                 <Link
                   href={`/admin/order/${o.id}`}
                   className={cn(
                     buttonVariants({ variant: "outline", size: "sm" }),
-                    "h-8 px-3 text-xs gap-1.5 font-medium"
+                    "min-h-11 px-3.5 text-xs gap-1.5"
                   )}
                 >
-                  <Eye className="h-3.5 w-3.5" />
+                  <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Detail</span>
-                  <ArrowRight className="h-3 w-3 opacity-60" />
+                  <ArrowRight className="h-3 w-3 opacity-70" aria-hidden="true" />
                 </Link>
               </div>
             </div>
@@ -193,68 +212,70 @@ export function OrdersTable({ orders }: OrdersTableProps) {
       </div>
 
       {/* Desktop Table View (>= md) */}
-      <div className="hidden md:block overflow-x-auto rounded-lg border border-border bg-card shadow-xs">
-        <table className="w-full min-w-[760px] text-left text-sm">
-          <thead className="border-b border-border bg-secondary/50 text-muted-foreground">
+      <div className="hidden md:block overflow-x-auto rounded-2xl border border-[#1e2a23] bg-[#111714]">
+        <table className="w-full min-w-[780px] text-left text-sm">
+          <thead className="border-b border-[#1e2a23] bg-[#0e1411] text-xs uppercase tracking-wider text-[#9eb0a6]">
             <tr>
-              <th className="p-3.5 font-medium">Order ID</th>
-              <th className="p-3.5 font-medium">Pelanggan</th>
-              <th className="p-3.5 font-medium">Game & Akun</th>
-              <th className="p-3.5 font-medium">Item / Paket</th>
-              <th className="p-3.5 font-medium">Total bayar</th>
-              <th className="p-3.5 font-medium">Status</th>
-              <th className="p-3.5 font-medium">Tanggal</th>
-              <th className="p-3.5 text-right font-medium">Aksi</th>
+              <th className="p-4 font-semibold">Order ID</th>
+              <th className="p-4 font-semibold">Pelanggan</th>
+              <th className="p-4 font-semibold">Game &amp; Akun</th>
+              <th className="p-4 font-semibold">Item / Paket</th>
+              <th className="p-4 font-semibold">Total bayar</th>
+              <th className="p-4 font-semibold">Status</th>
+              <th className="p-4 font-semibold">Tanggal</th>
+              <th className="p-4 text-right font-semibold">Aksi</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-border">
+          <tbody className="divide-y divide-[#1e2a23]">
             {filteredOrders.length === 0 ? (
               <tr>
-                <td colSpan={8} className="p-8 text-center text-sm text-muted-foreground">
-                  Tidak ada pesanan yang sesuai filter.
+                <td colSpan={8} className="p-10 text-center text-sm text-[#9eb0a6]">
+                  Tidak ada pesanan yang sesuai filter atau kata kunci pencarian.
                 </td>
               </tr>
             ) : (
               filteredOrders.map((o) => (
-                <tr key={o.id} className="transition-colors duration-150 hover:bg-secondary/40">
-                  <td className="p-3.5">
-                    <div className="font-mono text-sm font-medium">{o.orderId}</div>
-                    <div className="font-mono text-xs text-muted-foreground">Kode: {o.code}</div>
+                <tr key={o.id} className="transition-colors duration-150 hover:bg-[#161e1a]">
+                  <td className="p-4">
+                    <div className="font-mono text-sm font-semibold text-white">{o.orderId}</div>
+                    <div className="font-mono text-xs text-[#9eb0a6]">Kode: {o.code}</div>
                   </td>
-                  <td className="p-3.5">
-                    <div className="font-medium">{o.name}</div>
-                    <div className="text-xs text-muted-foreground">{o.whatsapp}</div>
+                  <td className="p-4">
+                    <div className="font-semibold text-white">{o.name}</div>
+                    <div className="text-xs font-mono text-[#9eb0a6]">{o.whatsapp}</div>
                   </td>
-                  <td className="p-3.5">
-                    <div className="font-medium">
+                  <td className="p-4">
+                    <div className="font-medium text-[#e6eee9]">
                       {o.gameUserId || o.robloxUsername || "-"}
                       {o.gameZoneId ? ` (${o.gameZoneId})` : ""}
                     </div>
-                    <span className="inline-block rounded bg-secondary px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground border border-border/60">
+                    <span className="mt-1 inline-block rounded-md bg-[#0a0e0c] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#00cf76] border border-[#1e2a23]">
                       {o.game || "roblox"}
                     </span>
                   </td>
-                  <td className="p-3.5 font-medium">
+                  <td className="p-4 font-medium text-[#e6eee9]">
                     {o.itemName || `${(o.robuxAmount ?? 0).toLocaleString("id-ID")} R$`}
                   </td>
-                  <td className="p-3.5 font-medium">{formatRupiah(o.totalPrice)}</td>
-                  <td className="p-3.5">
+                  <td className="p-4 font-bold text-[#00cf76] tabular-nums">
+                    {formatRupiah(o.totalPrice)}
+                  </td>
+                  <td className="p-4">
                     <span
                       className={cn(
-                        "inline-block whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-medium",
-                        statusBadge[o.status] || "border-border bg-secondary text-muted-foreground",
+                        "inline-block whitespace-nowrap rounded-lg border px-2.5 py-0.5 text-xs font-semibold",
+                        statusBadge[o.status] || "border-[#1e2a23] bg-[#161e1a] text-[#9eb0a6]"
                       )}
                     >
                       {statusLabels[o.status] || o.status}
                     </span>
                   </td>
-                  <td className="p-3.5 text-muted-foreground">{formatDate(o.createdAt)}</td>
-                  <td className="p-3.5 text-right">
+                  <td className="p-4 text-xs text-[#9eb0a6] whitespace-nowrap">{formatDate(o.createdAt)}</td>
+                  <td className="p-4 text-right">
                     <Link
                       href={`/admin/order/${o.id}`}
-                      className={buttonVariants({ variant: "outline", size: "sm" })}
+                      className={cn(buttonVariants({ variant: "outline", size: "sm" }), "min-h-11")}
                     >
-                      <Eye className="h-3.5 w-3.5" /> Detail
+                      <Eye className="h-3.5 w-3.5" aria-hidden="true" /> Detail
                     </Link>
                   </td>
                 </tr>

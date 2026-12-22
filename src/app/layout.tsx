@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Rubik, Inter } from "next/font/google";
+import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from "next/font/google";
 import { Toaster } from "sonner";
 import { getConfigValue } from "@/services/config";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import "./globals.css";
 
-const rubik = Rubik({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
+  weight: ["600", "700", "800"],
   variable: "--font-heading",
   display: "swap",
 });
@@ -14,6 +15,13 @@ const rubik = Rubik({
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-body",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-mono",
   display: "swap",
 });
 
@@ -44,11 +52,14 @@ export default async function RootLayout({
   const adminWhatsapp = await getConfigValue<string>("admin_whatsapp", "");
 
   return (
-    <html lang="id" className={`${rubik.variable} ${inter.variable}`}>
-      <body className="min-h-screen w-full max-w-full min-w-0 overflow-x-hidden bg-background text-foreground antialiased selection:bg-[#00b869] selection:text-[#08100b]">
+    <html
+      lang="id"
+      className={`${plusJakarta.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="min-h-screen w-full max-w-full min-w-0 overflow-x-hidden bg-background text-foreground antialiased selection:bg-[#00b869] selection:text-[#05120b]">
         {children}
         <FloatingWhatsApp whatsapp={adminWhatsapp} />
-        <Toaster position="top-right" richColors closeButton />
+        <Toaster position="top-right" theme="dark" richColors closeButton />
       </body>
     </html>
   );

@@ -13,7 +13,7 @@ const LOGOS: Record<string, { src: string; alt: string; title: string }> = {
 };
 
 const BOX =
-  "inline-flex h-11 w-16 sm:w-20 items-center justify-center rounded-xl border border-[#243028] bg-white p-1.5 shadow-sm transition-all hover:border-[#00b869]/60 hover:scale-105";
+  "inline-flex h-11 w-[76px] sm:w-20 items-center justify-center rounded-xl border border-[#1e2a23] bg-white p-2 transition-colors hover:border-[#00b869]/60";
 
 /**
  * Official payment logos only (no text) to trigger the Authority Effect.
@@ -42,7 +42,7 @@ export function PaymentBadge({ method, className = "" }: PaymentBadgeProps) {
     const l = LOGOS[key];
     return (
       <div className={`${BOX} ${className}`} title={l.title}>
-        <img src={l.src} alt={l.alt} className="h-full w-full object-contain" loading="lazy" />
+        <img src={l.src} alt={l.alt} width={64} height={32} className="h-full w-full object-contain" loading="lazy" />
       </div>
     );
   }

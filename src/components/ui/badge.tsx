@@ -5,9 +5,9 @@ type Variant = "default" | "secondary" | "outline" | "destructive";
 
 const variantClasses: Record<Variant, string> = {
   default: "border-transparent bg-primary text-primary-foreground",
-  secondary: "border-transparent bg-secondary text-secondary-foreground",
-  outline: "text-foreground",
-  destructive: "border-transparent bg-destructive text-destructive-foreground",
+  secondary: "border-border bg-secondary text-secondary-foreground",
+  outline: "border-border bg-transparent text-foreground",
+  destructive: "border-rose-500/35 bg-rose-500/10 text-rose-300",
 };
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -18,7 +18,7 @@ function Badge({ className, variant = "default", ...props }: BadgeProps) {
   return (
     <div
       className={cn(
-        "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors",
+        "inline-flex items-center rounded-lg border px-2.5 py-0.5 text-xs font-semibold transition-colors",
         variantClasses[variant],
         className,
       )}

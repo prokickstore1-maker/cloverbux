@@ -42,25 +42,26 @@ export function AktivasiCodeCard({ orderId, initialCode }: Props) {
   };
 
   return (
-    <div className="flex flex-col gap-3 rounded-lg border border-border/80 bg-secondary/40 p-4">
+    <div className="flex flex-col gap-3 rounded-xl border border-[#1e2a23] bg-[#0a0e0c] p-4">
       <div className="flex items-center gap-2">
-        <KeyRound className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-        <span className="text-sm font-medium">Kode aktivasi</span>
+        <KeyRound className="h-4 w-4 text-[#00b869]" aria-hidden="true" />
+        <span className="text-sm font-semibold text-white">Kode aktivasi</span>
       </div>
 
       {code ? (
         <div className="flex flex-wrap items-center gap-3">
-          <code className="rounded-md border border-border bg-card px-3 py-2 font-mono text-lg font-semibold tracking-widest">
+          <code className="rounded-xl border border-[#1e2a23] bg-[#111714] px-3.5 py-2 font-mono text-lg font-bold tracking-widest text-[#00cf76]">
             {code}
           </code>
-          <Button type="button" variant="outline" size="sm" onClick={handleCopy} className="gap-1.5">
-            {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+          <Button type="button" variant="outline" size="sm" onClick={handleCopy} className="min-h-9 gap-1.5">
+            {copied ? <Check className="h-4 w-4 text-[#00b869]" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
             {copied ? "Tersalin" : "Salin"}
           </Button>
         </div>
       ) : (
-        <p className="text-xs text-muted-foreground">
-          Belum dibuat. Kode dikirim ke pembeli via WhatsApp, lalu dipakai di halaman <code className="font-mono">/aktivasi</code>.
+        <p className="text-xs text-[#9eb0a6]">
+          Belum dibuat. Kode dikirim ke pembeli via WhatsApp, lalu dipakai di halaman{" "}
+          <code className="font-mono text-[#e6eee9]">/aktivasi</code>.
         </p>
       )}
 
@@ -70,9 +71,9 @@ export function AktivasiCodeCard({ orderId, initialCode }: Props) {
         size="sm"
         disabled={loading}
         onClick={handleCreate}
-        className="w-fit gap-1.5 self-start"
+        className="w-fit min-h-9 gap-1.5 self-start"
       >
-        {loading && <Loader2 className="h-4 w-4 animate-spin" />}
+        {loading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
         {code ? "Buat kode baru" : "Buat kode aktivasi"}
       </Button>
     </div>

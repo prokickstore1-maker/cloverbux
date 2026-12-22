@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { CheckCircle, Search, Home, MessageCircle, Copy, Check } from "lucide-react";
 import { toast } from "sonner";
-import { formatRupiah, cn } from "@/lib/utils";
+import { formatRupiah, cn, normalizeWhatsAppNumber } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 
 interface Step5Props {
@@ -32,7 +32,7 @@ export function Step5Success({ order, adminWhatsapp = "" }: Step5Props) {
   const itemText = order.itemName || (order.robuxAmount ? `${order.robuxAmount.toLocaleString("id-ID")} Robux` : "-");
   const gameLabel = order.game ? order.game.toUpperCase() : "ROBLOX";
 
-  const normalizedWa = adminWhatsapp.replace(/[^\d]/g, "").replace(/^0/, "62");
+  const normalizedWa = normalizeWhatsAppNumber(adminWhatsapp);
   const waMessage = [
     "Halo Admin cloverbux, saya sudah bayar dan unggah bukti transfer:",
     "",
@@ -69,49 +69,49 @@ export function Step5Success({ order, adminWhatsapp = "" }: Step5Props) {
 
   return (
     <div className="py-4 text-center">
-      <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#161c18] border border-[#00b869]/50 text-[#00b869] shadow-lg shadow-[#00b869]/20">
+      <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#00b869]/12 border border-[#00b869]/40 text-[#00b869]">
         <CheckCircle className="h-8 w-8" aria-hidden="true" />
       </span>
 
-      <h3 className="mt-4 text-2xl font-bold tracking-tight text-white font-heading">
+      <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-white font-heading">
         Pembayaran &amp; Bukti Transfer Diterima
-      </h3>
-      <p className="mt-1.5 text-sm text-zinc-400 max-w-md mx-auto leading-relaxed">
-        Terima kasih sudah melakukan pembayaran! Kirimkan <strong className="text-[#00b869]">Kode Cek Status</strong> di bawah ini ke Admin WhatsApp untuk mendapatkan <strong className="text-white">Order ID</strong> pelacakan pesanan Anda.
+      </h2>
+      <p className="mt-1.5 text-sm text-[#9eb0a6] max-w-md mx-auto leading-relaxed">
+        Terima kasih sudah melakukan pembayaran! Kirimkan <strong className="text-[#00cf76]">Kode Cek Status</strong> di bawah ini ke Admin WhatsApp untuk mendapatkan <strong className="text-white">Order ID</strong> pelacakan pesanan Anda.
       </p>
 
       {/* Highlighted Kode Cek Status Box */}
-      <div className="mx-auto mt-5 max-w-md rounded-xl border border-[#00b869]/45 bg-emerald-950/30 p-4 shadow-lg">
-        <span className="block text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+      <div className="mx-auto mt-5 max-w-md rounded-2xl border border-[#00b869]/40 bg-[#00b869]/8 p-4">
+        <span className="block text-[11px] font-bold uppercase tracking-wider text-[#9eb0a6]">
           Kode Cek Status Anda
         </span>
-        <div className="mt-2 flex items-center justify-center gap-2.5">
-          <code className="rounded-lg border border-[#243028] bg-[#111613] px-4 py-2 font-mono text-xl font-extrabold tracking-widest text-[#00b869]">
+        <div className="mt-2.5 flex items-center justify-center gap-2.5">
+          <code className="rounded-xl border border-[#1e2a23] bg-[#0a0e0c] px-4 py-2 font-mono text-xl font-extrabold tracking-widest text-[#00cf76]">
             {order.code}
           </code>
           <button
             type="button"
             onClick={handleCopyCode}
-            className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[#243028] bg-[#111613] px-3 text-xs font-bold text-zinc-200 hover:border-[#00b869]/50 hover:text-white transition-colors cursor-pointer"
+            className="inline-flex h-11 items-center gap-1.5 rounded-xl border border-[#1e2a23] bg-[#0a0e0c] px-3.5 text-xs font-bold text-[#e6eee9] hover:border-[#00b869]/60 hover:text-white transition-colors"
           >
-            {copied ? <Check className="h-4 w-4 text-[#00b869]" /> : <Copy className="h-4 w-4 text-[#00b869]" />}
+            {copied ? <Check className="h-4 w-4 text-[#00b869]" aria-hidden="true" /> : <Copy className="h-4 w-4 text-[#00b869]" aria-hidden="true" />}
             {copied ? "Tersalin" : "Salin"}
           </button>
         </div>
       </div>
 
-      <dl className="mx-auto mt-4 max-w-md divide-y divide-[#243028] rounded-xl border border-[#243028] bg-[#111613] px-4 text-left shadow-lg">
+      <dl className="mx-auto mt-4 max-w-md divide-y divide-[#1e2a23] rounded-2xl border border-[#1e2a23] bg-[#0a0e0c] px-4 text-left">
         {rows.map((r) => (
-          <div key={r.label} className="flex items-center justify-between gap-4 py-2.5 text-sm">
-            <dt className="text-zinc-400">{r.label}</dt>
-            <dd className="text-right font-medium text-white">{r.value}</dd>
+          <div key={r.label} className="flex items-center justify-between gap-4 py-3 text-sm">
+            <dt className="text-[#9eb0a6]">{r.label}</dt>
+            <dd className="text-right font-semibold text-white tabular-nums">{r.value}</dd>
           </div>
         ))}
       </dl>
 
       {waHref && (
-        <div className="mx-auto mt-5 max-w-md rounded-xl border border-[#00b869]/40 bg-emerald-950/25 p-4 text-center">
-          <p className="text-sm text-zinc-200 leading-relaxed">
+        <div className="mx-auto mt-5 max-w-md rounded-2xl border border-[#00b869]/35 bg-[#00b869]/8 p-4 text-center">
+          <p className="text-sm text-[#e6eee9] leading-relaxed">
             Klik tombol di bawah untuk mengirimkan <strong>Kode Cek Status</strong> ke Admin WhatsApp. Admin akan memberikan <strong>Order ID</strong> Anda untuk dicek di halaman Lacak Order.
           </p>
           <a
@@ -120,33 +120,33 @@ export function Step5Success({ order, adminWhatsapp = "" }: Step5Props) {
             rel="noreferrer"
             className={cn(
               buttonVariants(),
-              "mt-3 w-full bg-[#00b869] hover:bg-[#009e5a] text-[#08100b] font-bold shadow-md shadow-[#00b869]/20"
+              "mt-3.5 h-11 w-full bg-[#00b869] hover:bg-[#00cf76] text-[#05120b] font-bold"
             )}
           >
-            <MessageCircle className="h-4 w-4" /> Kirim Kode Cek ke Admin WA
+            <MessageCircle className="h-4 w-4" aria-hidden="true" /> Kirim Kode Cek ke Admin WA
           </a>
         </div>
       )}
 
-      <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+      <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
         <Link
           href="/cek-order"
           prefetch={false}
           className={cn(
             buttonVariants({ variant: waHref ? "outline" : "default" }),
             waHref
-              ? "border-[#243028] bg-[#111613] text-zinc-300 hover:bg-[#161c18] hover:text-white"
-              : "bg-[#00b869] hover:bg-[#009e5a] text-[#08100b] font-bold shadow-md shadow-[#00b869]/20"
+              ? "h-11 border-[#1e2a23] bg-[#0a0e0c] text-[#e6eee9] hover:bg-[#161e1a] hover:text-white"
+              : "h-11 bg-[#00b869] hover:bg-[#00cf76] text-[#05120b] font-bold"
           )}
         >
-          <Search className="h-4 w-4" /> Sudah dapat Order ID? Cek Status
+          <Search className="h-4 w-4" aria-hidden="true" /> Sudah dapat Order ID? Cek Status
         </Link>
         <Link
           href="/"
           prefetch={false}
-          className={cn(buttonVariants({ variant: "outline" }), "border-[#243028] bg-[#111613] text-zinc-300 hover:bg-[#161c18] hover:text-white")}
+          className={cn(buttonVariants({ variant: "outline" }), "h-11 border-[#1e2a23] bg-[#0a0e0c] text-[#e6eee9] hover:bg-[#161e1a] hover:text-white")}
         >
-          <Home className="h-4 w-4" /> Kembali ke beranda
+          <Home className="h-4 w-4" aria-hidden="true" /> Kembali ke beranda
         </Link>
       </div>
     </div>

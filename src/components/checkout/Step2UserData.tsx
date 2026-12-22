@@ -26,67 +26,77 @@ export function Step2UserData({ initialData, onBack, onSubmit }: Step2Props) {
 
   return (
     <form onSubmit={handleSubmit}>
-      <h3 className="text-lg font-semibold">Data pemesan</h3>
-      <p className="mt-1 text-sm text-muted-foreground">
+      <h2 className="text-lg font-bold text-white font-heading">Data pemesan</h2>
+      <p className="mt-1 text-sm text-[#9eb0a6]">
         Pastikan username Roblox benar. Kami tidak meminta password.
       </p>
 
       {error && (
-        <p className="mt-4 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive" role="alert">
+        <p className="mt-4 rounded-xl border border-rose-500/35 bg-rose-500/10 px-3.5 py-2.5 text-sm text-rose-300" role="alert">
           {error}
         </p>
       )}
 
       <div className="mt-5 space-y-4">
         <div>
-          <label htmlFor="name" className="block text-sm font-medium">Nama pemesan</label>
+          <label htmlFor="name" className="block text-sm font-medium text-[#e6eee9]">
+            Nama pemesan
+          </label>
           <Input
             id="name"
             type="text"
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Budi Santoso"
-            className="mt-1.5"
+            placeholder="Masukkan nama lengkap Anda"
+            className="mt-1.5 bg-[#0a0e0c] border-[#1e2a23]"
           />
         </div>
 
         <div>
-          <label htmlFor="username" className="block text-sm font-medium">Username Roblox tujuan</label>
+          <label htmlFor="username" className="block text-sm font-medium text-[#e6eee9]">
+            Username Roblox tujuan
+          </label>
           <Input
             id="username"
             type="text"
             required
             value={robloxUsername}
             onChange={(e) => setRobloxUsername(e.target.value)}
-            placeholder="RobloxGamer_ID"
-            className="mt-1.5"
+            placeholder="Masukkan username Roblox Anda"
+            className="mt-1.5 bg-[#0a0e0c] border-[#1e2a23]"
           />
-          <p className="mt-1 text-xs text-muted-foreground">
+          <p className="mt-1 text-xs text-[#9eb0a6]">
             Akun tempat Robux dikirim.
           </p>
         </div>
 
         <div>
-          <label htmlFor="wa" className="block text-sm font-medium">Nomor WhatsApp aktif</label>
+          <label htmlFor="wa" className="block text-sm font-medium text-[#e6eee9]">
+            Nomor WhatsApp aktif
+          </label>
           <Input
             id="wa"
             type="tel"
             required
             value={whatsapp}
             onChange={(e) => setWhatsapp(e.target.value)}
-            placeholder="081234567890"
-            className="mt-1.5"
+            placeholder="08xxxxxxxxxx"
+            className="mt-1.5 bg-[#0a0e0c] border-[#1e2a23]"
           />
-          <p className="mt-1 text-xs text-muted-foreground">
+          <p className="mt-1 text-xs text-[#9eb0a6]">
             Untuk konfirmasi jika ada kendala.
           </p>
         </div>
       </div>
 
-      <div className="mt-6 flex justify-between">
-        <Button type="button" variant="outline" onClick={onBack}>Kembali</Button>
-        <Button type="submit">Lanjut ke pembayaran</Button>
+      <div className="mt-6 flex justify-between gap-3">
+        <Button type="button" variant="outline" onClick={onBack} className="h-11">
+          Kembali
+        </Button>
+        <Button type="submit" className="h-11 px-6 bg-[#00b869] hover:bg-[#00cf76] text-[#05120b] font-bold">
+          Lanjut ke pembayaran
+        </Button>
       </div>
     </form>
   );

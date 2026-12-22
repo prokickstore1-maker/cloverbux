@@ -15,12 +15,12 @@ import type { GameConfig } from "@/lib/games";
 
 interface DynamicCheckoutWizardProps {
   gameConfig: GameConfig;
-  packages?: Array<{ id: string; name: string; price: number; amount?: number }>;
+  packages?: Array<{ id: string; name: string; price: number; amount?: number; popular?: boolean }>;
   rekeningList: Array<{ bank: string; nomor: string; atasNama: string }>;
   qrImageUrl?: string;
   adminWhatsapp?: string;
   initialPackageId?: string;
-  defaultPackages?: Array<{ id: string; name: string; price: number; amount?: number }>;
+  defaultPackages?: Array<{ id: string; name: string; price: number; amount?: number; popular?: boolean }>;
 }
 
 export function DynamicCheckoutWizard({
@@ -220,7 +220,7 @@ export function DynamicCheckoutWizard({
   };
 
   return (
-    <Card className="mx-auto max-w-2xl rounded-2xl p-3 sm:p-7 bg-[#161c18] text-white border border-[#243028] shadow-2xl shadow-black/60 w-full max-w-full min-w-0 overflow-hidden">
+    <Card className="w-full max-w-full min-w-0 rounded-2xl p-4 sm:p-7 bg-[#111714] text-white border border-[#1e2a23] overflow-hidden">
       {/* Progress Steps Header */}
       <div className="mb-5 sm:mb-8">
         <ol className="grid grid-cols-5 gap-1 sm:gap-3" aria-label="Progres pemesanan">
@@ -231,18 +231,18 @@ export function DynamicCheckoutWizard({
               <li key={label} className="flex flex-col items-center gap-1">
                 <span
                   className={cn(
-                    "flex h-6 w-6 sm:h-8 sm:w-8 items-center justify-center rounded-full text-[10px] sm:text-xs font-bold transition-all duration-200",
+                    "flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-xl text-[11px] sm:text-xs font-mono font-bold transition-colors duration-200",
                     isCompletedOrActive
-                      ? "bg-[#00b869] text-[#08100b] shadow-sm shadow-[#00b869]/30"
-                      : "border-2 border-[#243028] bg-[#111613] text-zinc-500"
+                      ? "bg-[#00b869] text-[#05120b]"
+                      : "border border-[#1e2a23] bg-[#0a0e0c] text-[#859a8e]"
                   )}
                 >
                   {index + 1}
                 </span>
                 <span
                   className={cn(
-                    "w-full truncate text-center text-[9px] sm:text-xs",
-                    isCurrent ? "font-semibold text-white" : isCompletedOrActive ? "text-zinc-300" : "text-zinc-500"
+                    "w-full truncate text-center text-[10px] sm:text-xs",
+                    isCurrent ? "font-bold text-white" : isCompletedOrActive ? "text-[#e6eee9]" : "text-[#859a8e]"
                   )}
                 >
                   {label}
@@ -252,14 +252,14 @@ export function DynamicCheckoutWizard({
           })}
         </ol>
         <div
-          className="mt-3 h-1.5 overflow-hidden rounded-full bg-[#111613] border border-[#243028]"
+          className="mt-3 h-1.5 overflow-hidden rounded-full bg-[#0a0e0c] border border-[#1e2a23]"
           role="progressbar"
           aria-valuemin={1}
           aria-valuemax={5}
           aria-valuenow={step}
         >
           <div
-            className="h-full bg-[#00b869] transition-all duration-300 ease-out shadow-[0_0_10px_rgba(0,184,105,0.6)]"
+            className="h-full bg-[#00b869] transition-all duration-300 ease-out"
             style={{ width: `${(step / 5) * 100}%` }}
           />
         </div>
@@ -268,66 +268,84 @@ export function DynamicCheckoutWizard({
       {step === 1 && (
         <div>
           <div className="flex items-center justify-between gap-2 mb-1">
-            <h3 className="text-base sm:text-lg font-semibold text-white font-heading">
+            <h2 className="text-base sm:text-lg font-bold text-white font-heading">
               1. Pilih Paket {gameConfig.currencyName}
-            </h3>
-            <Badge variant="outline" className="text-[10px] sm:text-xs border-[#243028] bg-[#111613] text-[#00b869] px-2 py-0.5">
+            </h2>
+            <Badge variant="outline" className="text-[10px] sm:text-xs border-[#1e2a23] bg-[#0a0e0c] text-[#00cf76] px-2.5 py-0.5">
               {gameConfig.name}
             </Badge>
           </div>
-          <p className="text-xs sm:text-sm text-zinc-400">
+          <p className="text-xs sm:text-sm text-[#9eb0a6]">
             Pilih denominasi item yang ingin Anda kirimkan ke akun game.
           </p>
 
-          <div className="mt-4 grid grid-cols-2 gap-2 sm:gap-3.5 sm:grid-cols-3">
-            {availablePackages.map((item) => {
-              const isSelected = selectedPackage.id === item.id;
-              return (
-                <button
-                  type="button"
-                  key={item.id}
-                  onClick={() => setSelectedPackage(item)}
-                  aria-pressed={isSelected}
-                  className={cn(
-                    "relative rounded-xl p-2.5 sm:p-3.5 text-left transition-all duration-200 cursor-pointer flex flex-col justify-between border min-w-0 overflow-hidden",
-                    isSelected
-                      ? "border-[#00b869] bg-[#1c2620] text-white shadow-lg shadow-[#00b869]/10 ring-1 ring-[#00b869]/50"
-                      : "border-[#243028] bg-[#111613] text-zinc-200 hover:border-[#00b869]/40 hover:bg-[#19221d]"
-                  )}
-                >
-                  <div className="flex items-start justify-between gap-1 w-full">
-                    <span className={cn("text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider", isSelected ? "text-[#00b869]" : "text-zinc-500")}>
-                      {gameConfig.shortName}
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        "flex h-4.5 w-4.5 sm:h-5 sm:w-5 items-center justify-center rounded-full border-2 transition-colors shrink-0",
-                        isSelected
-                          ? "border-[#00b869] bg-[#00b869] text-[#08100b]"
-                          : "border-zinc-700 bg-zinc-800/60 text-transparent"
-                      )}
-                    >
-                      <Check className="h-2.5 w-2.5 sm:h-3 sm:w-3" strokeWidth={3} />
-                    </span>
-                  </div>
+          {availablePackages.length === 0 ? (
+            <div className="mt-4 rounded-2xl border border-dashed border-[#1e2a23] bg-[#0a0e0c] p-8 text-center">
+              <p className="text-sm font-semibold text-[#e6eee9]">
+                Belum ada paket aktif untuk {gameConfig.name}.
+              </p>
+              <p className="mt-1 text-xs text-[#9eb0a6]">
+                Pilih game lain di panel samping atau hubungi admin.
+              </p>
+            </div>
+          ) : (
+            <div className="mt-4 grid grid-cols-2 gap-2.5 sm:gap-3 sm:grid-cols-3">
+              {availablePackages.map((item) => {
+                const isSelected = selectedPackage.id === item.id;
+                return (
+                  <button
+                    type="button"
+                    key={item.id}
+                    onClick={() => setSelectedPackage(item)}
+                    aria-pressed={isSelected}
+                    className={cn(
+                      "relative rounded-xl p-3 sm:p-3.5 text-left transition-colors duration-150 cursor-pointer flex flex-col justify-between border min-w-0 overflow-hidden",
+                      isSelected
+                        ? "border-[#00b869] bg-[#00b869]/10 text-white ring-1 ring-[#00b869]/40"
+                        : "border-[#1e2a23] bg-[#0a0e0c] text-[#e6eee9] hover:border-[#00b869]/50 hover:bg-[#161e1a]"
+                    )}
+                  >
+                    <div className="flex items-start justify-between gap-1.5 w-full">
+                      <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                        <span className={cn("text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider", isSelected ? "text-[#00cf76]" : "text-[#9eb0a6]")}>
+                          {gameConfig.shortName}
+                        </span>
+                        {item.popular && (
+                          <span className="rounded-md bg-[#00b869]/15 border border-[#00b869]/35 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-[#00cf76]">
+                            Populer
+                          </span>
+                        )}
+                      </div>
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          "flex h-5 w-5 items-center justify-center rounded-md border transition-colors shrink-0",
+                          isSelected
+                            ? "border-[#00b869] bg-[#00b869] text-[#05120b]"
+                            : "border-[#2a3931] bg-[#111714] text-transparent"
+                        )}
+                      >
+                        <Check className="h-3 w-3" strokeWidth={3} />
+                      </span>
+                    </div>
 
-                  <div className="mt-1.5 text-sm sm:text-lg font-bold tracking-tight line-clamp-2 text-white">
-                    {item.name}
-                  </div>
+                    <div className="mt-2 text-sm sm:text-base font-bold tracking-tight line-clamp-2 text-white">
+                      {item.name}
+                    </div>
 
-                  <div className={cn("mt-1.5 text-xs sm:text-sm font-bold", isSelected ? "text-[#00b869] font-extrabold" : "text-emerald-400")}>
-                    {formatRupiah(item.price)}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
+                    <div className={cn("mt-1.5 text-xs sm:text-sm font-bold tabular-nums", isSelected ? "text-[#00cf76]" : "text-[#34d399]")}>
+                      {formatRupiah(item.price)}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          )}
 
-          <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3.5 sm:pt-4 border-t border-[#243028]">
-            <div className="flex items-center justify-between sm:justify-start sm:gap-2">
-              <span className="text-xs sm:text-sm text-zinc-400">Total:</span>
-              <span className="font-extrabold text-[#00b869] text-base sm:text-lg">
+          <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-[#1e2a23] bg-[#0a0e0c] p-3.5 sm:p-4">
+            <div className="flex items-center justify-between sm:justify-start sm:gap-2.5">
+              <span className="text-xs sm:text-sm text-[#9eb0a6]">Total:</span>
+              <span className="font-extrabold text-[#00cf76] text-base sm:text-lg tabular-nums">
                 {selectedPackage.price ? formatRupiah(selectedPackage.price) : "Pilih paket"}
               </span>
             </div>
@@ -335,7 +353,7 @@ export function DynamicCheckoutWizard({
               type="button"
               disabled={!selectedPackage || !selectedPackage.price}
               onClick={() => setStep(2)}
-              className="w-full sm:w-auto h-10 px-5 bg-[#00b869] hover:bg-[#009e5a] text-[#08100b] font-bold text-xs sm:text-sm shadow-md shadow-[#00b869]/20 cursor-pointer disabled:opacity-50 disabled:pointer-events-none"
+              className="w-full sm:w-auto h-11 px-6 bg-[#00b869] hover:bg-[#00cf76] text-[#05120b] font-bold text-sm"
             >
               Lanjut ke Data Akun
             </Button>
@@ -346,23 +364,23 @@ export function DynamicCheckoutWizard({
       {step === 2 && (
         <form onSubmit={handleCreateOrder}>
           <div className="flex items-center justify-between gap-3 mb-1">
-            <h3 className="text-lg font-semibold text-white font-heading">
+            <h2 className="text-base sm:text-lg font-bold text-white font-heading">
               2. Masukkan Data Akun {gameConfig.shortName}
-            </h3>
-            <span className="text-xs text-zinc-400 font-medium">Langkah 2 dari 5</span>
+            </h2>
+            <span className="text-xs text-[#9eb0a6] font-mono">2 / 5</span>
           </div>
-          <p className="text-sm text-zinc-400">
+          <p className="text-sm text-[#9eb0a6]">
             Isi identitas akun game tempat item akan dikirimkan. Kami tidak pernah meminta password.
           </p>
 
           {/* Guide Banner */}
-          <div className="mt-4 flex items-start gap-2.5 rounded-lg border border-[#243028] bg-[#111613] p-3 text-xs text-zinc-300">
-            <Info className="h-4 w-4 shrink-0 text-[#00b869] mt-0.5" />
+          <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-[#1e2a23] bg-[#0a0e0c] p-3.5 text-xs text-[#e6eee9]">
+            <Info className="h-4 w-4 shrink-0 text-[#00b869] mt-0.5" aria-hidden="true" />
             <span>{gameConfig.idGuide}</span>
           </div>
 
           {error && (
-            <p className="mt-4 rounded-md border border-red-800/50 bg-red-950/40 px-3 py-2 text-sm text-red-300" role="alert">
+            <p className="mt-4 rounded-xl border border-rose-500/35 bg-rose-500/10 px-3.5 py-2.5 text-sm text-rose-300" role="alert">
               {error}
             </p>
           )}
@@ -388,10 +406,10 @@ export function DynamicCheckoutWizard({
                         }))
                       }
                       placeholder={field.placeholder}
-                      className="mt-1.5 bg-[#111613] border-[#243028] text-white placeholder:text-zinc-600 focus-visible:ring-[#00b869] focus-visible:border-[#00b869]"
+                      className="mt-1.5 bg-[#0a0e0c] border-[#1e2a23] text-white placeholder:text-[#859a8e] focus-visible:ring-[#00b869] focus-visible:border-[#00b869]"
                     />
                     {field.helperText && (
-                      <p className="mt-1 text-xs text-zinc-400">{field.helperText}</p>
+                      <p className="mt-1 text-xs text-[#9eb0a6]">{field.helperText}</p>
                     )}
                   </div>
                 ))}
@@ -414,10 +432,10 @@ export function DynamicCheckoutWizard({
                       }))
                     }
                     placeholder={field.placeholder}
-                    className="mt-1.5 bg-[#111613] border-[#243028] text-white placeholder:text-zinc-600 focus-visible:ring-[#00b869] focus-visible:border-[#00b869]"
+                    className="mt-1.5 bg-[#0a0e0c] border-[#1e2a23] text-white placeholder:text-[#859a8e] focus-visible:ring-[#00b869] focus-visible:border-[#00b869]"
                   />
                   {field.helperText && (
-                    <p className="mt-1 text-xs text-zinc-400">{field.helperText}</p>
+                    <p className="mt-1 text-xs text-[#9eb0a6]">{field.helperText}</p>
                   )}
                 </div>
               ))
@@ -425,24 +443,26 @@ export function DynamicCheckoutWizard({
 
             {/* Account Validation Status Banner */}
             {validation.state === "loading" && (
-              <div className="flex items-center gap-2 rounded-xl border border-[#243028] bg-[#111613] p-3 text-xs text-zinc-300">
-                <Loader2 className="h-4 w-4 animate-spin text-[#00b869] shrink-0" />
+              <div className="flex items-center gap-2 rounded-xl border border-[#1e2a23] bg-[#0a0e0c] p-3 text-xs text-[#e6eee9]">
+                <Loader2 className="h-4 w-4 animate-spin text-[#00b869] shrink-0" aria-hidden="true" />
                 <span>Memeriksa data akun...</span>
               </div>
             )}
 
             {validation.state === "valid" && (
-              <div className="flex items-center justify-between gap-3 rounded-xl border border-emerald-500/40 bg-emerald-950/30 p-3 text-xs text-emerald-200">
+              <div className="flex items-center justify-between gap-3 rounded-xl border border-[#00b869]/40 bg-[#00b869]/10 p-3 text-xs text-emerald-200">
                 <div className="flex items-center gap-2.5 min-w-0">
                   {validation.avatarUrl ? (
                     <img
                       src={validation.avatarUrl}
                       alt={validation.nickname || "Avatar"}
-                      className="h-9 w-9 rounded-full border border-emerald-500/50 bg-[#161c18] object-cover shrink-0"
+                      width={36}
+                      height={36}
+                      className="h-9 w-9 rounded-full border border-[#00b869]/50 bg-[#111714] object-cover shrink-0"
                     />
                   ) : (
-                    <div className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-500/20 text-[#00b869] shrink-0">
-                      <Check className="h-4 w-4 stroke-[3]" />
+                    <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#00b869]/20 text-[#00cf76] shrink-0">
+                      <Check className="h-4 w-4 stroke-[3]" aria-hidden="true" />
                     </div>
                   )}
                   <div className="min-w-0">
@@ -451,18 +471,18 @@ export function DynamicCheckoutWizard({
                         {validation.nickname}
                       </span>
                       {validation.username && validation.username !== validation.nickname && (
-                        <span className="text-[11px] text-zinc-400 font-mono">
+                        <span className="text-[11px] text-[#9eb0a6] font-mono">
                           (@{validation.username})
                         </span>
                       )}
                       {validation.region && (
-                        <span className="rounded bg-emerald-900/60 px-1.5 py-0.2 text-[10px] text-emerald-300 font-semibold uppercase">
+                        <span className="rounded-md bg-[#00b869]/20 px-1.5 py-0.5 text-[10px] text-[#34d399] font-semibold uppercase">
                           dari {validation.region}
                         </span>
                       )}
                     </div>
-                    <span className="text-[11px] text-emerald-400 flex items-center gap-1 mt-0.5">
-                      <Check className="h-3 w-3" /> Akun terverifikasi
+                    <span className="text-[11px] text-[#34d399] flex items-center gap-1 mt-0.5">
+                      <Check className="h-3 w-3" aria-hidden="true" /> Akun terverifikasi
                     </span>
                   </div>
                 </div>
@@ -470,9 +490,9 @@ export function DynamicCheckoutWizard({
             )}
 
             {validation.state === "not_found" && (
-              <div className="flex items-center justify-between gap-2 rounded-xl border border-red-800/50 bg-red-950/30 p-3 text-xs text-red-300">
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-rose-500/35 bg-rose-500/10 p-3 text-xs text-rose-300">
                 <div className="flex items-center gap-2 min-w-0">
-                  <AlertCircle className="h-4 w-4 text-red-400 shrink-0" />
+                  <AlertCircle className="h-4 w-4 text-rose-400 shrink-0" aria-hidden="true" />
                   <span className="truncate">{validation.message || "Akun tidak ditemukan. Periksa kembali ID Anda."}</span>
                 </div>
                 {validation.source !== "official" && (
@@ -481,9 +501,9 @@ export function DynamicCheckoutWizard({
                     variant="ghost"
                     size="sm"
                     onClick={() => setRetryKey((k) => k + 1)}
-                    className="h-7 px-2 text-xs text-red-300 hover:text-white hover:bg-red-900/40 shrink-0"
+                    className="h-8 px-2.5 text-xs text-rose-200 hover:text-white hover:bg-rose-500/20 shrink-0"
                   >
-                    <RefreshCw className="h-3 w-3 mr-1" />
+                    <RefreshCw className="h-3 w-3 mr-1" aria-hidden="true" />
                     Cek ulang
                   </Button>
                 )}
@@ -491,9 +511,9 @@ export function DynamicCheckoutWizard({
             )}
 
             {validation.state === "unavailable" && (
-              <div className="flex items-center justify-between gap-2 rounded-xl border border-amber-500/40 bg-amber-950/20 p-3 text-xs text-amber-200">
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-amber-500/35 bg-amber-500/10 p-3 text-xs text-amber-200">
                 <div className="flex items-center gap-2 min-w-0">
-                  <Info className="h-4 w-4 text-amber-400 shrink-0" />
+                  <Info className="h-4 w-4 text-amber-400 shrink-0" aria-hidden="true" />
                   <span className="truncate">{validation.message || "Server verifikasi sedang tidak merespons. Anda tetap dapat melanjutkan order."}</span>
                 </div>
                 <Button
@@ -501,24 +521,24 @@ export function DynamicCheckoutWizard({
                   variant="ghost"
                   size="sm"
                   onClick={() => setRetryKey((k) => k + 1)}
-                  className="h-7 px-2 text-xs text-amber-300 hover:text-white hover:bg-amber-900/40 shrink-0"
+                  className="h-8 px-2.5 text-xs text-amber-200 hover:text-white hover:bg-amber-500/20 shrink-0"
                 >
-                  <RefreshCw className="h-3 w-3 mr-1" />
+                  <RefreshCw className="h-3 w-3 mr-1" aria-hidden="true" />
                   Cek ulang
                 </Button>
               </div>
             )}
 
             {validation.state === "format_only" && (
-              <div className="flex items-center gap-2 rounded-xl border border-[#243028] bg-[#111613] p-2.5 text-xs text-zinc-300">
-                <Check className="h-3.5 w-3.5 text-[#00b869] shrink-0" />
+              <div className="flex items-center gap-2 rounded-xl border border-[#1e2a23] bg-[#0a0e0c] p-2.5 text-xs text-[#e6eee9]">
+                <Check className="h-3.5 w-3.5 text-[#00b869] shrink-0" aria-hidden="true" />
                 <span>{validation.message || "Format ID valid."}</span>
               </div>
             )}
 
             {/* Buyer Contact Fields */}
             <div>
-              <label htmlFor="buyerName" className="block text-sm font-medium text-zinc-200">
+              <label htmlFor="buyerName" className="block text-sm font-medium text-[#e6eee9]">
                 Nama Pemesan <span className="text-[#00b869]">*</span>
               </label>
               <Input
@@ -527,13 +547,13 @@ export function DynamicCheckoutWizard({
                 required
                 value={formData.name}
                 onChange={(e) => setFormData((prev) => ({ ...prev, name: e.target.value }))}
-                placeholder="Contoh: Budi Santoso"
-                className="mt-1.5 bg-[#111613] border-[#243028] text-white placeholder:text-zinc-600 focus-visible:ring-[#00b869] focus-visible:border-[#00b869]"
+                placeholder="Masukkan nama lengkap Anda"
+                className="mt-1.5 bg-[#0a0e0c] border-[#1e2a23] text-white placeholder:text-[#859a8e] focus-visible:ring-[#00b869] focus-visible:border-[#00b869]"
               />
             </div>
 
             <div>
-              <label htmlFor="waNumber" className="block text-sm font-medium text-zinc-200">
+              <label htmlFor="waNumber" className="block text-sm font-medium text-[#e6eee9]">
                 Nomor WhatsApp Aktif <span className="text-[#00b869]">*</span>
               </label>
               <Input
@@ -542,41 +562,41 @@ export function DynamicCheckoutWizard({
                 required
                 value={formData.whatsapp}
                 onChange={(e) => setFormData((prev) => ({ ...prev, whatsapp: e.target.value }))}
-                placeholder="Contoh: 081234567890"
-                className="mt-1.5 bg-[#111613] border-[#243028] text-white placeholder:text-zinc-600 focus-visible:ring-[#00b869] focus-visible:border-[#00b869]"
+                placeholder="08xxxxxxxxxx"
+                className="mt-1.5 bg-[#0a0e0c] border-[#1e2a23] text-white placeholder:text-[#859a8e] focus-visible:ring-[#00b869] focus-visible:border-[#00b869]"
               />
-              <p className="mt-1 text-xs text-zinc-400">
+              <p className="mt-1 text-xs text-[#9eb0a6]">
                 Digunakan untuk notifikasi status pesanan atau jika ada kendala akun.
               </p>
             </div>
           </div>
 
           {/* Selected Summary Card */}
-          <div className="mt-6 rounded-xl border border-[#243028] bg-[#111613] p-3.5 flex items-center justify-between text-sm">
+          <div className="mt-6 rounded-xl border border-[#1e2a23] bg-[#0a0e0c] p-3.5 flex items-center justify-between text-sm">
             <div>
-              <span className="text-xs text-zinc-400 block">Paket Terpilih:</span>
+              <span className="text-xs text-[#9eb0a6] block">Paket Terpilih:</span>
               <span className="font-semibold text-white">{selectedPackage.name}</span>
             </div>
             <div className="text-right">
-              <span className="text-xs text-zinc-400 block">Harga:</span>
-              <span className="font-bold text-[#00b869]">{formatRupiah(selectedPackage.price)}</span>
+              <span className="text-xs text-[#9eb0a6] block">Harga:</span>
+              <span className="font-bold text-[#00cf76] tabular-nums">{formatRupiah(selectedPackage.price)}</span>
             </div>
           </div>
 
-          <div className="mt-6 flex items-center justify-between">
+          <div className="mt-6 flex items-center justify-between gap-3">
             <Button
               type="button"
               variant="outline"
               onClick={() => setStep(1)}
               disabled={submitting}
-              className="border-[#243028] bg-[#111613] text-zinc-300 hover:bg-[#1a231e] hover:text-white"
+              className="border-[#1e2a23] bg-[#0a0e0c] text-[#e6eee9] hover:bg-[#161e1a] hover:text-white"
             >
-              <ArrowLeft className="h-4 w-4" /> Ganti Paket
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Ganti Paket
             </Button>
             <Button
               type="submit"
               disabled={submitting}
-              className="bg-[#00b869] hover:bg-[#009e5a] text-[#08100b] font-bold shadow-md shadow-[#00b869]/20"
+              className="bg-[#00b869] hover:bg-[#00cf76] text-[#05120b] font-bold h-11 px-5"
             >
               {submitting ? (
                 <>

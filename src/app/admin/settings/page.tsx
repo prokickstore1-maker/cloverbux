@@ -46,8 +46,10 @@ export default async function AdminSettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Pengaturan toko</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-white font-heading">
+          Pengaturan toko
+        </h1>
+        <p className="mt-1 text-xs sm:text-sm text-[#9eb0a6]">
           Sesuaikan harga per nominal Roblox, MLBB, PUBG, Free Fire, FC Mobile, kelola rekening transfer, dan token Telegram bot.
         </p>
       </div>

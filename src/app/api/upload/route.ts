@@ -45,28 +45,33 @@ async function sendProofToTelegram(file: File, order: typeof orders.$inferSelect
                    order.game === "freefire" ? "Free Fire" :
                    order.game === "fcmobile" ? "FC Mobile" : "Roblox";
 
-  const accountDetail = order.gameZoneId
-    ? `<code>${esc(order.gameUserId || order.robloxUsername)}</code> (Server/Zone: <code>${esc(order.gameZoneId)}</code>)`
-    : `<code>${esc(order.gameUserId || order.robloxUsername || "-")}</code>`;
+  const accountPlain = order.gameZoneId
+    ? `${order.gameUserId || order.robloxUsername} (Server: ${order.gameZoneId})`
+    : (order.gameUserId || order.robloxUsername || "-");
 
   const itemDetail = order.itemName || (order.robuxAmount ? `${order.robuxAmount.toLocaleString("id-ID")} Robux` : "-");
-  const waNumber = order.whatsapp ? order.whatsapp.replace(/^0/, "62") : "";
-  const waLink = waNumber ? `https://wa.me/${esc(waNumber)}` : "-";
+  const waNumber = order.whatsapp ? order.whatsapp.replace(/[^\d]/g, "").replace(/^0/, "62") : "";
+  const waLink = waNumber ? `https://wa.me/${waNumber}` : "";
+  const dashIdx = order.orderId.indexOf("-");
+  const formattedOrderId =
+    dashIdx > 0
+      ? `${esc(order.orderId.slice(0, dashIdx + 1))}<tg-spoiler>${esc(order.orderId.slice(dashIdx + 1))}</tg-spoiler>`
+      : `<tg-spoiler>${esc(order.orderId)}</tg-spoiler>`;
 
   const caption = [
-    "📥 <b>BUKTI TRANSFER DITERIMA (ORDER MASUK)</b>",
+    "✨ <b>ORDER MASUK — CLOVERBUX</b>",
     "━━━━━━━━━━━━━━━━━━",
-    `🆔 <b>Order ID:</b> <code>${esc(order.orderId)}</code>`,
-    `🔑 <b>Kode Cek:</b> <code>${esc(order.code)}</code>`,
     `🎮 <b>Game:</b> <b>${esc(gameName)}</b>`,
     `🎯 <b>Item:</b> <b>${esc(itemDetail)}</b>`,
-    `👤 <b>Akun:</b> ${accountDetail}`,
-    `🏷️ <b>Nama Pembeli:</b> ${esc(order.name)}`,
-    `💰 <b>Total Bayar:</b> <b>${formatRupiah(order.totalPrice)}</b>`,
-    `📱 <b>WhatsApp:</b> ${waLink}`,
-    `📊 <b>Status:</b> <b>MENUNGGU VERIFIKASI</b>`,
+    `💰 <b>Total:</b> <b>${formatRupiah(order.totalPrice)}</b>`,
+    `📊 <b>Status:</b> <b>DONE ✅</b>`,
     "━━━━━━━━━━━━━━━━━━",
-    "⚡ <i>Segera cek mutasi rekening/e-wallet & proses pesanan.</i>",
+    "🔒 <i>Data Pelanggan (tap untuk lihat):</i>",
+    `🆔 <b>Order ID:</b> ${formattedOrderId}`,
+    `🔑 <b>Kode Cek:</b> <tg-spoiler>${esc(order.code)}</tg-spoiler>`,
+    `👤 <b>Akun/ID:</b> <tg-spoiler>${esc(accountPlain)}</tg-spoiler>`,
+    `🏷️ <b>Nama:</b> ${esc(order.name)}`,
+    `📱 <b>No. WA:</b> <tg-spoiler>${esc(order.whatsapp || "-")}</tg-spoiler>`,
   ].join("\n");
 
   const form = new FormData();
@@ -74,6 +79,15 @@ async function sendProofToTelegram(file: File, order: typeof orders.$inferSelect
   form.append("photo", file, `proof.${EXT_BY_TYPE[file.type]}`);
   form.append("caption", caption);
   form.append("parse_mode", "HTML");
+  form.append("has_spoiler", "true");
+  if (waLink) {
+    form.append(
+      "reply_markup",
+      JSON.stringify({
+        inline_keyboard: [[{ text: "Proses Pesanan", url: waLink }]],
+      })
+    );
+  }
   try {
     const res = await fetch(`https://api.telegram.org/bot${botToken}/sendPhoto`, {
       method: "POST",

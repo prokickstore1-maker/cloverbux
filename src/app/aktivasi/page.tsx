@@ -17,10 +17,12 @@ export default async function AktivasiPage() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <Navbar />
-      <main className="flex-1 py-14 px-4">
-        <div className="container mx-auto max-w-4xl text-center mb-8">
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Aktivasi Pesanan</h1>
-          <p className="mt-2 text-sm text-muted-foreground">
+      <main className="flex-1 py-10 sm:py-14 px-4 sm:px-6">
+        <div className="mx-auto max-w-lg text-center mb-6">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white font-heading">
+            Aktivasi Pesanan
+          </h1>
+          <p className="mt-1.5 text-sm text-[#9eb0a6]">
             Masukkan nomor aktivasi yang diberikan admin melalui WhatsApp.
           </p>
         </div>
